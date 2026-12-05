@@ -50,9 +50,17 @@ final class FiveAMUITests: XCTestCase {
         XCTAssertTrue(barberTab.waitForExistence(timeout: 5))
         barberTab.tap()
 
+        // Завтра: сегодня вечером свободного времени может не остаться.
+        let tomorrow = app.buttons["day-1"]
+        XCTAssertTrue(tomorrow.waitForExistence(timeout: 10))
+        tomorrow.tap()
+
+        // Сетка времени ленивая: кнопки появляются, только когда до них долистали.
         let slot = app.buttons.matching(identifier: "slot").firstMatch
-        XCTAssertTrue(slot.waitForExistence(timeout: 10), "нет свободного времени")
-        if !slot.isHittable { app.swipeUp() }
+        for _ in 0..<6 where !(slot.exists && slot.isHittable) {
+            app.swipeUp()
+        }
+        XCTAssertTrue(slot.waitForExistence(timeout: 5), "нет свободного времени")
         slot.tap()
 
         let book = app.buttons["book"]

@@ -202,6 +202,7 @@ struct BarberView: View {
                         .overlay(RoundedRectangle(cornerRadius: 18).stroke(on ? Color.clear : p.stroke, lineWidth: 1))
                     }
                     .buttonStyle(.plain)
+                    .accessibilityIdentifier("day-\(i)")
                 }
             }
         }
