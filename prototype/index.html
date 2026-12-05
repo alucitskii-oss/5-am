@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>5:am — вход</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,100..1000&family=IBM+Plex+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тихий премиальный барбершоп — мало слов, много воздуха.
+   IDEA: настоящий вход в приложение; на компьютере — телефон и список шагов рядом.
+   PICTURE: сам телефон с работающим приложением; терновый круг из брендбука как единственный орнамент.
+   COLOUR and TYPE: чёрный #111, бежевый #D8C9B2, бордо #3A1E21 только на карте; широкий Roboto Flex капсом + IBM Plex Sans.
+   LAYOUT: телефон по центру, слева список экранов (на широких экранах); на телефоне — приложение во весь экран. */
+:root{--st1:#2b2521;--st2:#141211;--shelf:#0d0c0b;color-scheme:dark;--bg:#0a0a0a;--k:#111;--g:#1e1e1e;--l:#262626;--s:#2e2e2e;--b:#3a1e21;--e:#d8c9b2;--e2:#c4b39a;--m:#8c8273;--d:#6e665a;--err:#c98a7a;--glass:rgba(38,38,38,.72);--glass2:rgba(48,48,48,.92)}
+/* светлая тема — слоновая кость */
+.phone[data-skin=light]{--st1:#fffaf1;--st2:#e2d9c9;--shelf:#d6ccba;color-scheme:light;--k:#f4efe6;--g:#e9e2d5;--l:#ded5c5;--s:#cfc4b1;--e:#1d1a17;--m:#6f6456;--d:#958a7b;--err:#a3402e;--glass:rgba(255,252,246,.78);--glass2:rgba(255,252,246,.95);color:var(--e)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--e);font:16px/1.5 'IBM Plex Sans',system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--e);outline-offset:2px;border-radius:8px}
+.stage{height:100%;display:flex;align-items:center;justify-content:center;gap:56px;padding:24px}
+.side{width:240px;max-height:844px;overflow:auto;display:flex;flex-direction:column;gap:22px}
+.side h1{font:800 18px/1.2 'Roboto Flex',sans-serif;font-stretch:151%;text-transform:uppercase;margin:0}
+.side h2{font-size:12px;color:var(--d);font-weight:500;margin:0 0 6px}
+.side button{display:block;width:100%;padding:7px 10px;border-radius:10px;font-size:14px;color:var(--m)}
+.side button:hover,.side button.on{background:var(--g);color:var(--e)}
+.side p{font-size:13px;color:var(--d);margin:0;line-height:1.45}
+.phone{position:relative;width:390px;height:844px;border-radius:54px;background:var(--k);overflow:hidden;box-shadow:0 0 0 10px #000,0 0 0 11px #2a2a2a,0 40px 120px rgba(0,0,0,.7);flex:none}
+@media(max-width:899px){.side{display:none}.stage{padding:0}.phone{width:100%;height:100dvh;border-radius:0;box-shadow:none}}
+.scr{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:calc(56px + env(safe-area-inset-top)) 28px 120px;scrollbar-width:none;animation:in .28s ease both}
+.scr::-webkit-scrollbar{display:none}
+.scr.flat{padding-bottom:40px;display:flex;flex-direction:column}
+@keyframes in{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.T{font:800 22px/1.15 'Roboto Flex',sans-serif;font-stretch:151%;text-transform:uppercase;margin:0;text-wrap:balance}
+.big{font:800 64px/1 'Roboto Flex',sans-serif;font-stretch:151%;font-variant-numeric:tabular-nums}
+.cap{font-size:14px;color:var(--m);line-height:1.45}
+.mut{color:var(--m)}
+.top{display:flex;justify-content:space-between;align-items:flex-start}
+.logo{font-weight:700;font-size:15px;line-height:.92;text-align:center}
+.ico{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center}
+.back{width:44px;height:44px;margin-left:-12px;display:flex;align-items:center;justify-content:center}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0;border-top:1px solid var(--l);width:100%}
+.row:last-child{border-bottom:1px solid var(--l)}
+.row small{display:block;font-size:14px;color:var(--m);margin-top:3px}
+.btn{height:56px;border-radius:28px;background:var(--e);color:var(--k);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:500;width:100%;transition:transform .15s,opacity .2s}
+.btn:active{transform:scale(.98)}
+.btn.off{background:var(--l);color:var(--d);pointer-events:none}
+.btn.done{background:var(--b);color:var(--e)}
+.btn.ghost{background:none;color:var(--m);height:44px}
+.link{display:inline-block;padding:10px 0;font-size:15px;font-weight:500;border-bottom:1px solid rgba(216,201,178,.35);line-height:1.1}
+.field{display:flex;flex-direction:column;gap:10px}
+.inp{height:52px;background:none;border:0;border-bottom:1px solid var(--s);outline:none;padding:0;font-size:26px;width:100%}
+.inp::placeholder{color:var(--d)}
+.chk{display:flex;gap:12px;align-items:flex-start;font-size:13px;color:var(--m);line-height:1.45}
+.box{width:20px;height:20px;flex:none;border-radius:6px;border:1px solid var(--s);display:flex;align-items:center;justify-content:center}
+.chk.on .box{background:var(--e);border-color:var(--e)}
+.cells{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cell{height:72px;border-radius:16px;background:var(--g);border:1px solid var(--l);display:flex;align-items:center;justify-content:center;font-size:32px;font-variant-numeric:tabular-nums}
+.cell.act{border-color:var(--m)}.cell.act::after{content:'';width:2px;height:32px;background:var(--e);animation:blink 1s steps(1) infinite}
+.cells.ok .cell{border-color:var(--e)}
+.cells input{position:absolute;inset:0;opacity:0;font-size:16px;border:0}
+@keyframes blink{50%{opacity:0}}
+.ring{position:absolute;pointer-events:none;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fade{animation:rise .6s ease both}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* сплэш */
+.sp{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.sp .lg{display:flex;flex-direction:column;align-items:center;gap:12px;font-weight:700}
+.sp .n{font-size:96px;line-height:.86}
+.sp .five{animation:five 1.5s cubic-bezier(.2,.8,.2,1) .1s both}
+.sp .dot{width:15px;height:15px;background:var(--e);animation:drop .55s cubic-bezier(.2,.8,.2,1) both}
+.sp .am{animation:am .7s cubic-bezier(.2,.8,.2,1) 1.62s both}
+.sp .tag{position:absolute;bottom:72px;left:0;right:0;text-align:center;font-size:12px;color:var(--m);animation:tag 1.2s ease 2.3s both}
+.sp svg{position:absolute;left:50%;top:50%;margin:-150px 0 0 -150px}
+@keyframes five{0%{opacity:0;transform:translateY(74px) scale(.9);filter:blur(8px)}35%{opacity:1;transform:translateY(74px) scale(1);filter:blur(0)}60%{transform:translateY(74px)}100%{opacity:1;transform:none}}
+@keyframes drop{0%{opacity:0;transform:translateY(-46px) scale(.4)}60%{opacity:1;transform:translateY(4px) scale(1.08)}100%{opacity:1;transform:none}}
+@keyframes am{0%{opacity:0;transform:translateY(-36px);clip-path:inset(0 0 100% 0)}100%{opacity:1;transform:none;clip-path:inset(0)}}
+@keyframes tag{0%{opacity:0;letter-spacing:.6em}100%{opacity:1;letter-spacing:.24em}}
+@keyframes draw{0%{stroke-dashoffset:880;opacity:0}20%{opacity:.25}100%{stroke-dashoffset:0;opacity:.25}}
+@keyframes thorn{0%{opacity:0}100%{opacity:.18}}
+.steam path{opacity:0;animation:steam 3s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:1s}.steam path:nth-child(3){animation-delay:2s}
+@keyframes steam{0%{opacity:0;transform:translateY(6px)}30%{opacity:.9}100%{opacity:0;transform:translateY(-10px)}}
+.blade{transform-origin:42.3px 36px;animation:snip 2.6s cubic-bezier(.3,0,.2,1) infinite}
+.blade.a{--o:-11deg}.blade.b{--o:11deg}
+@keyframes snip{0%,44%,100%{transform:rotate(var(--o))}11%,33%{transform:rotate(0)}22%{transform:rotate(var(--o))}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}}
+
+
+.pill{height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--s);font-size:13px;white-space:nowrap;flex:none}
+.msg{max-width:80%;display:flex;flex-direction:column;gap:4px}
+.msg p{margin:0;padding:12px 16px;border-radius:20px;font-size:15px;line-height:1.4}
+.msg.me{align-self:flex-end;align-items:flex-end}.msg.me p{background:var(--e);color:var(--k);border-bottom-right-radius:6px}
+.msg.them p{background:var(--g);border-bottom-left-radius:6px}
+.msg time{font-size:11px;color:var(--d);padding:0 4px}
+.tabbar{position:absolute;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:2px;padding:6px;border-radius:32px;background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:8}
+.tabbar button{width:64px;height:56px;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;color:var(--m);letter-spacing:.01em}
+.tabbar button.on{background:var(--e);color:var(--k)}
+.tabbar i{position:absolute;top:-2px;right:-3px;width:8px;height:8px;border-radius:4px;background:var(--e);box-shadow:0 0 0 2px var(--g)}
+#toast{position:absolute;left:24px;right:24px;bottom:calc(104px + env(safe-area-inset-bottom));margin:0;padding:12px 16px;border-radius:16px;background:var(--glass2);color:var(--e);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);font-size:14px;line-height:1.4;text-align:center;z-index:9;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;pointer-events:none}
+#toast.show{opacity:1;transform:none}
+.pin::placeholder{color:var(--d)}
+.cats{display:flex;gap:8px;margin-top:20px}
+.cats button{height:36px;padding:0 16px;border-radius:18px;border:1px solid var(--s);font-size:14px}
+.cats button.on{background:var(--e);color:var(--k);border-color:var(--e)}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.pc{border-radius:22px;overflow:hidden;background:var(--g);display:flex;flex-direction:column}
+.pc-stage{height:176px;padding:16px 18px 6px;display:flex;justify-content:center;background:linear-gradient(180deg,transparent 78%,var(--shelf) 78%),radial-gradient(120% 80% at 50% 18%,var(--st1),var(--st2) 72%)}
+.pc-stage svg{max-width:120px}
+.pc-stage.ph{padding:0;background:#101010}
+.pc-stage.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.pc-meta{padding:12px 14px 14px;display:flex;flex-direction:column;flex:1}
+.pc-idx{font-size:10px;letter-spacing:.08em;color:var(--m);text-transform:uppercase}
+.pc-name{font-size:15px;font-weight:500;line-height:1.25;margin-top:6px}
+.pc-sub{font-size:12px;color:var(--m);line-height:1.35;margin-top:3px}
+.pc-buy{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px}
+.pc-buy b{font-weight:600;font-size:15px;white-space:nowrap}
+.pc-add{width:36px;height:36px;border-radius:18px;border:1px solid var(--s);font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center}
+.pc-q{display:flex;align-items:center;gap:2px;background:var(--e);color:var(--k);border-radius:18px;height:36px}
+.pc-q button{width:30px;height:36px;font-size:18px;display:flex;align-items:center;justify-content:center}
+.pc-q span{min-width:14px;text-align:center;font-size:14px;font-weight:600}
+.obar{position:absolute;left:24px;right:24px;bottom:calc(104px + env(safe-area-inset-bottom));height:56px;border-radius:28px;background:var(--e);color:var(--k);display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:15px;z-index:7;animation:rise .3s ease both}
+.obar b{font-weight:600}
+.radio{width:12px;height:12px;border-radius:50%;border:1px solid var(--s);flex:none}.radio.on{background:var(--e);border-color:var(--e)}
+.mrow{display:flex;gap:10px;overflow-x:auto;margin:-4px -28px 0;padding:6px 28px 4px;scrollbar-width:none;scroll-snap-type:x mandatory}.mrow::-webkit-scrollbar{display:none}
+.mst{flex:none;width:92px;display:flex;flex-direction:column;align-items:center;gap:6px;scroll-snap-align:start;text-align:center}
+.mav{width:72px;height:72px;border-radius:36px;background:var(--g);display:flex;align-items:flex-end;justify-content:center;overflow:hidden;box-shadow:0 0 0 1px var(--l);transition:box-shadow .2s}
+.mst:first-child .mav{align-items:center}
+.mst.on .mav{box-shadow:0 0 0 2px var(--k),0 0 0 3.5px var(--e)}
+.mnm{font-size:14px;font-weight:500}.mlv{font-size:11px;color:var(--m);line-height:1.25;margin-top:-4px}
+.svc-cat{margin:20px 0 2px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--d)}
+.row.svc{padding:15px 0}.svc-p{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.svc-p small{display:block;font-size:12px;color:var(--m);margin-top:2px}
+.dstrip{display:flex;gap:6px;overflow-x:auto;margin:0 -28px;padding:0 28px;scrollbar-width:none}.dstrip::-webkit-scrollbar{display:none}
+.dd{flex:none;width:54px;height:66px;border-radius:27px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--l)}
+.dd small{font-size:11px;color:var(--m)}.dd b{font-size:19px;font-weight:500}
+.dd.on{background:var(--e);color:var(--k);border-color:var(--e)}.dd.on small{color:inherit;opacity:.7}
+.tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:14px}
+.tt{height:44px;border-radius:22px;border:1px solid var(--l);font-size:15px;font-variant-numeric:tabular-nums}
+.tt.on{background:var(--e);color:var(--k);border-color:var(--e)}
+.tt:disabled{border-color:transparent;color:var(--d);text-decoration:line-through;opacity:.55;cursor:default}
+.bkbar{position:absolute;left:0;right:0;bottom:0;padding:14px 24px calc(104px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,var(--k) 22%);display:flex;flex-direction:column;gap:10px;z-index:6;animation:rise .3s ease both}
+.bkbar p{margin:0;font-size:13px;color:var(--m);text-align:center}
+.sw{width:50px;height:30px;border-radius:15px;background:var(--s);padding:3px;display:flex;flex:none;transition:background .2s}
+.sw::after{content:'';width:24px;height:24px;border-radius:12px;background:var(--k);transition:transform .2s}
+.sw.on{background:var(--e)}.sw.on::after{transform:translateX(20px)}
+.tipb{height:56px;border-radius:18px;border:1px solid var(--l);font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.tipb small{font-size:11px;color:var(--m)}.tipb.on{background:var(--e);color:var(--k);border-color:var(--e)}.tipb.on small{color:inherit;opacity:.7}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;margin-right:10px;animation:spin .8s linear infinite}
+.pc-open{display:flex;flex-direction:column;text-align:left;width:100%}
+.pd-stage{position:relative;height:400px;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 80% at 50% 20%,var(--st1),var(--st2) 72%);overflow:hidden}
+.pd-stage.ph{background:#101010}.pd-stage.ph img{width:100%;height:100%;object-fit:cover}
+.pd-back{position:absolute;top:calc(52px + env(safe-area-inset-top));left:28px;border-radius:22px;background:rgba(17,17,17,.55);color:#d8c9b2;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);margin:0}
+.szs{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.sz{min-width:52px;height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--s);font-size:15px}
+.sz small{font-size:12px;opacity:.7}.sz.on{background:var(--e);color:var(--k);border-color:var(--e)}.sz:disabled{cursor:default}
+.btn.soft{background:var(--g);color:var(--m)}
+.btn.danger{background:var(--err);color:#fff}
+.warn{display:flex;flex-direction:column;gap:4px;margin:20px 0 0;padding:14px 16px;border-radius:16px;border:1px solid var(--err);font-size:13px;line-height:1.45;color:var(--m)}
+.warn b{color:var(--e);font-size:14px;font-weight:500}
+.tag{height:30px;padding:0 12px;border-radius:15px;background:var(--g);font-size:13px;display:inline-flex;align-items:center}
+.legal h3{font-size:15px;font-weight:500;margin:22px 0 6px}.legal p{margin:0;font-size:14px;line-height:1.55;color:var(--m)}
+.net{position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:10;padding:10px 14px;border-radius:14px;background:var(--err);color:#fff;font-size:13px;text-align:center}
+.net span{font-weight:600}
+.sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:11;animation:in .2s ease both}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:12;background:var(--k);border-radius:28px 28px 0 0;padding:26px 24px calc(30px + env(safe-area-inset-bottom));animation:rise .3s ease both;box-shadow:0 -10px 40px rgba(0,0,0,.4)}
+.cells.bad .cell{border-color:var(--err);color:var(--err);animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.seg input[type=checkbox]{accent-color:#c98a7a;width:16px;height:16px}
+.seg{display:flex;flex-direction:column;gap:6px}
+.seg label{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--m);cursor:pointer;padding:6px 10px;border-radius:10px}
+.seg input{accent-color:#D8C9B2;width:16px;height:16px}
+</style>
+</head>
+<body>
+<div class="stage">
+  <aside class="side" aria-label="Шаги входа">
+    <div><h1>5:am</h1><p style="margin-top:6px">Прототип входа и регистрации</p></div>
+    <nav id="toc"></nav>
+    <div><h2>Кто входит</h2><div class="seg" role="radiogroup">
+      <label><input type="radio" name="who" value="new" checked> Новый клиент</label>
+      <label><input type="radio" name="who" value="old"> Уже был в 5:am</label></div>
+      <p style="margin-top:8px">Тех, кто уже был, YClients узнаёт по номеру — шаг с именем пропускается, на главной сразу их баллы и частые заказы.</p></div>
+    <div><h2>Сейчас</h2><div class="seg" role="radiogroup" aria-label="Что сейчас происходит">
+      <label><input type="radio" name="now" value="none" checked> Ничего</label>
+      <label><input type="radio" name="now" value="appt"> Есть запись</label>
+      <label><input type="radio" name="now" value="done"> Визит завершён</label>
+</div>
+      <p style="margin-top:8px">Карточка записи появляется на главной, только когда клиент записан.</p></div>
+    <div><h2>Ошибки — для показа</h2><div class="seg">
+      <label><input type="checkbox" name="err" value="net"> Нет интернета</label>
+      <label><input type="checkbox" name="err" value="pay"> Оплата не пройдёт</label>
+      <label><input type="checkbox" name="err" value="slot"> Время займут при записи</label>
+      <label><input type="checkbox" name="err" value="kassa"> Касса кофейни недоступна</label></div>
+      <p style="margin-top:8px">Неверный код при входе — введите 0000.</p></div>
+    <div><h2>Тема</h2><div class="seg" role="radiogroup" aria-label="Тема приложения">
+      <label><input type="radio" name="skin" value="dark" checked> Тёмная</label>
+      <label><input type="radio" name="skin" value="light"> Светлая — слоновая кость</label></div></div>
+    <button id="reset" style="color:var(--e);border:1px solid var(--s);text-align:center">Начать заново</button>
+  </aside>
+  <main class="phone" id="phone" aria-live="polite"><div id="app"></div><div id="net" class="net" role="alert" hidden><span>Нет интернета</span> · показываем сохранённое</div><p id="toast" role="status"></p></main>
+</div>
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const fresh = () => ({ phone: '', consent: false, code: '', codeMsg: '', name: '', bday: '' });
+let S = fresh();
+let returning = false;
+let route = 'splash';
+
+const AVA_ICON = (size) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M7.4 8C7.1 4.8 9.2 2.6 12.5 2.7c2.8.1 4.7 1.5 4.6 3.7 0 .5-.1 1-.4 1.4-.5-.9-1.3-1.4-2.4-1.5-2 .5-4.3.5-6.1 0-.4.5-.6 1-.8 1.7Z" fill="currentColor" stroke="none"/>
+  <path d="M9.6 3.6c1.6-.5 3.5-.4 4.9.4" style="stroke:var(--g)" stroke-width=".7"/>
+  <path d="M7.4 8v4.1M16.7 7.8v4.3"/>
+  <path d="M7.3 9.6c-.9-.3-1.4.3-1.2 1.1.2.6.6.9 1.2.9M16.8 9.6c.9-.3 1.4.3 1.2 1.1-.2.6-.6.9-1.2.9"/>
+  <path d="M7.4 12c1 1 2.6 1.5 4.6 1.5s3.6-.5 4.7-1.6c0 3.8-2 6.4-4.7 6.4s-4.6-2.6-4.6-6.3Z" fill="currentColor" stroke="none"/>
+  <path d="M10.4 14.5c1-.45 2.2-.45 3.2 0" style="stroke:var(--g)" stroke-width="1"/>
+  <path d="M3.8 22.6c.9-2.6 3.6-4 8.2-4s7.3 1.4 8.2 4"/>
+</svg>`;
+const STEPS = [['splash', 'Сплэш'], ['welcome', 'Приветствие'], ['phone', 'Номер телефона'], ['code', 'Код из СМС'], ['profile', 'Имя и день рождения'], ['home', 'Главная'], ['barber', 'Барбершоп'], ['master', 'Профиль мастера'], ['booked', 'Запись подтверждена'], ['coffee', 'Кофейня'], ['goods', 'Штуки'], ['loyalty', 'Программа лояльности'], ['chat', 'Чат'], ['notifs', 'Уведомления'], ['me', 'Профиль'], ['visits', 'Мои записи'], ['place', 'Адрес и контакты'], ['policy', 'Политика'], ['delacc', 'Удаление аккаунта']];
+const icon = {
+  back: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
+  check: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>'
+};
+const ring = (size, op = 1, c = 'currentColor') => `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 340 340" aria-hidden="true" style="opacity:${op};color:${c}"><circle cx="170" cy="170" r="158" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/><circle cx="170" cy="170" r="146" fill="none" stroke="currentColor" stroke-width="9" stroke-dasharray="1.5 15" opacity=".18"/></svg>`;
+const back = (to) => `<button class="back" data-go="${to}" aria-label="Назад">${icon.back}</button>`;
+const fmtPhone = (d) => { let s = d.slice(0, 3); if (d.length > 3) s += ' ' + d.slice(3, 6); if (d.length > 6) s += '-' + d.slice(6, 8); if (d.length > 8) s += '-' + d.slice(8, 10); return s; };
+const phoneOk = () => S.phone.length === 10 && S.phone[0] === '9' && S.consent;
+const V = {};
+V.splash = () => `<div class="sp" data-go="welcome" role="button" aria-label="Продолжить">
+  <svg width="300" height="300" viewBox="0 0 300 300" aria-hidden="true"><g class="ring" style="position:static;transform-origin:150px 150px;animation:spin 60s linear 3s infinite"><circle cx="150" cy="150" r="140" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="880" style="animation:draw 1.6s cubic-bezier(.4,0,.2,1) 1.9s both"/><circle cx="150" cy="150" r="128" fill="none" stroke="currentColor" stroke-width="8" stroke-dasharray="1.5 14" style="animation:thorn 1.2s ease 2.4s both"/></g></svg>
+  <div class="lg"><span class="n five">5</span><span style="display:flex;flex-direction:column;gap:12px"><span class="dot" style="animation-delay:1.25s"></span><span class="dot" style="animation-delay:1.42s"></span></span><span class="n am">am</span></div>
+  <div class="tag">BARBER · COFFEE · CULTURE</div></div>`;
+
+V.welcome = () => `<div class="scr flat" style="padding-top:0">
+  <div style="height:400px;margin:0 -28px;position:relative;display:flex;align-items:center;justify-content:center">${ring(340)}
+    <div class="logo" style="font-size:64px;display:flex;flex-direction:column;align-items:center;gap:8px"><span>5</span><span style="display:flex;flex-direction:column;gap:8px"><span style="width:10px;height:10px;background:var(--e)"></span><span style="width:10px;height:10px;background:var(--e)"></span></span><span>am</span></div></div>
+  <h1 class="T fade">Барбершоп,<br>кофейня и мерч</h1>
+  <div style="margin-top:20px">
+    <div class="row fade" style="padding:12px 0;justify-content:flex-start;gap:16px;font-size:15px;animation-delay:.15s"><span style="color:var(--d)">01</span>Запись к мастеру за 10 секунд</div>
+    <div class="row fade" style="padding:12px 0;justify-content:flex-start;gap:16px;font-size:15px;animation-delay:.25s"><span style="color:var(--d)">02</span>Кофе без очереди — или прямо к креслу</div>
+    <div class="row fade" style="padding:12px 0;justify-content:flex-start;gap:16px;font-size:15px;animation-delay:.35s"><span style="color:var(--d)">03</span>Баллы за стрижки, кофе и мерч</div>
+  </div>
+  <div style="margin-top:auto;padding-top:24px;display:flex;flex-direction:column;gap:14px">
+    <button class="btn" data-go="phone">Войти по номеру телефона</button>
+    <p class="cap" style="text-align:center;margin:0;font-size:13px">Уже были у нас? Войдите тем же номером —<br>визиты и баллы подтянутся сами</p></div></div>`;
+
+V.phone = () => `<div class="scr flat">${back('welcome')}
+  <h1 class="T" style="margin-top:32px">Ваш номер</h1>
+  <p class="cap" style="margin:12px 0 0;font-size:15px">Пришлём код в СМС. Если вы уже были в 5:am, подтянем визиты и баллы</p>
+  <label style="margin-top:44px;display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--s);padding-bottom:12px" id="pline">
+    <span style="font-size:30px;color:var(--m)">+7</span>
+    <input id="pin" type="tel" inputmode="tel" autocomplete="tel-national" aria-label="Номер телефона" placeholder="900 000-00-00" value="${fmtPhone(S.phone)}" style="flex:1;background:none;border:0;outline:none;font-size:30px;font-variant-numeric:tabular-nums;padding:0"></label>
+  <p id="perr" style="margin:10px 0 0;font-size:13px;color:var(--err);visibility:hidden">Номер должен начинаться с 9</p>
+  <div style="margin-top:auto;display:flex;flex-direction:column;gap:20px">
+    <button class="chk${S.consent ? ' on' : ''}" data-act="consent" role="checkbox" aria-checked="${S.consent}"><span class="box">${S.consent ? icon.check : ''}</span><span>Соглашаюсь на обработку персональных данных и с <span data-act="policy" data-v="phone" role="link" tabindex="0" style="color:var(--e);text-decoration:underline">политикой конфиденциальности</span></span></button>
+    <button class="btn${phoneOk() ? '' : ' off'}" id="pbtn" data-go="code">Получить код</button></div></div>`;
+
+let timer = null, left = 42, tries = 3;
+V.code = () => `<div class="scr flat">${back('phone')}
+  <h1 class="T" style="margin-top:32px">Код из СМС</h1>
+  <p class="cap" style="margin:12px 0 0;font-size:15px">Отправили на +7 ${esc(fmtPhone(S.phone || '9161234567'))} · <button data-go="phone" style="text-decoration:underline;color:var(--e)">Изменить</button></p>
+  <label class="cells" id="cells" style="margin-top:44px"><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span>
+    <input id="cin" inputmode="numeric" autocomplete="one-time-code" maxlength="4" aria-label="Код из СМС, 4 цифры"></label>
+  <p class="cap" id="cst" style="margin:20px 0 0">${S.codeMsg || 'Для демо: подойдут любые 4 цифры, а 0000 покажет ошибку'}</p>
+  <div style="margin-top:auto" id="cfoot"></div></div>`;
+
+V.profile = () => `<div class="scr flat"><div class="top" style="align-items:center">${back('code')}<span style="font-size:13px;color:var(--d)">Последний шаг</span></div>
+  <h1 class="T" style="margin-top:32px">Как к вам<br>обращаться?</h1>
+  <p class="cap" style="margin:12px 0 0;font-size:15px">Так вас будут встречать мастера и бариста</p>
+  <label class="field" style="margin-top:44px"><span class="cap">Имя</span><input class="inp" id="nin" autocomplete="given-name" placeholder="Алексей" value="${esc(S.name)}"></label>
+  <label class="field" style="margin-top:32px"><span class="cap">День рождения · необязательно</span><input class="inp" id="bin" inputmode="numeric" autocomplete="bday" placeholder="ДД.ММ" value="${esc(S.bday)}" style="font-variant-numeric:tabular-nums"><span style="font-size:13px;color:var(--d)">Пришлём подарок от 5:am. Год не нужен</span></label>
+  <div style="margin-top:auto"><button class="btn${S.name.trim() ? '' : ' off'}" id="nbtn" data-act="finish">Готово</button></div></div>`;
+
+const openNow = () => { const h = +new Date().toLocaleString('en-US', { timeZone: 'Europe/Moscow', hour: 'numeric', hour12: false }) % 24; return h >= 9 && h < 22; };
+const cupArt = (c) => `<svg width="72" height="72" viewBox="0 0 72 72" fill="none" stroke="${c}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="overflow:visible"><g class="steam"><path d="M22 22c-3-3 3-6 0-9s3-6 0-9"/><path d="M31 22c-3-3 3-6 0-9s3-6 0-9"/><path d="M40 22c-3-3 3-6 0-9s3-6 0-9"/></g><path d="M12 28h38v14a16 16 0 0 1-16 16h-6a16 16 0 0 1-16-16Z"/><path d="M50 32h4a7 7 0 0 1 0 14h-4"/><path d="M8 64h50"/></svg>`;
+const scissorsArt = (c) => `<svg width="72" height="72" viewBox="0 0 72 72" fill="none" stroke="${c}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="overflow:visible"><g class="blade a"><circle cx="18" cy="18" r="8"/><path d="M24.5 22.5 63 53"/></g><g class="blade b"><circle cx="18" cy="54" r="8"/><path d="M24.5 49.5 63 19"/></g><circle cx="42.3" cy="36" r="1.6" fill="${c}" stroke="none"/></svg>`;
+const chatIcon = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>';
+const arrowIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8C8273" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+// Что сейчас происходит у клиента: 'none' | 'appt'
+let now = 'none';
+let skin = 'dark';
+try { skin = localStorage.getItem('5am-skin') || 'dark'; } catch (e) {}
+const applySkin = () => { $('#phone').dataset.skin = skin; document.querySelectorAll('input[name=skin]').forEach((r) => { r.checked = r.value === skin; }); try { localStorage.setItem('5am-skin', skin); } catch (e) {} };
+let appt = { day: 'Пятница, 5 декабря', time: '10:30', what: 'Стрижка и борода', who: 'Артём' };
+let unread = true;
+const chatMsgs = [
+  { me: false, t: 'Здравствуйте! Если есть вопрос по записи или заказу — пишите, ответим.', at: '10:02' }
+];
+
+const statusBlock = () => {
+  if (now === 'appt') return `<div class="fade" style="margin-top:28px;border-radius:24px;background:var(--g);padding:20px 22px">
+    <span class="cap" style="display:block">Ваша запись · ${appt.day}</span>
+    <span style="display:block;font:800 44px/1.05 'Roboto Flex',sans-serif;font-stretch:151%;font-variant-numeric:tabular-nums;margin-top:6px">${appt.time}</span>
+    <span style="display:block;font-size:16px;margin-top:6px">${appt.what} — ${appt.who}</span>
+    <span style="display:flex;gap:24px;margin-top:12px"><button class="link" data-act="resched">Перенести</button><button class="link" data-act="where">Маршрут</button></span></div>`;
+  if (now === 'done') return `<div class="fade" style="margin-top:28px;border-radius:24px;background:var(--g);padding:20px 22px">
+    <span class="cap" style="display:block">Визит завершён · ${appt.day}</span>
+    <span style="display:block;font-size:17px;margin-top:8px">${appt.what} — ${appt.who}</span>
+    <button class="btn" data-act="payvisit" style="margin-top:16px">Оплатить ${rubF(appt.priceN || 4800)}</button>
+    <span style="display:block;font-size:13px;color:var(--m);margin-top:10px;text-align:center">Можно баллами и с чаевыми мастеру</span></div>`;
+  return '';
+};
+
+const FREQ = [
+  { kind: 'cut', name: 'Стрижка + борода', sub: 'Артём', price: '5 400 ₽', times: 6, svc: 's6' },
+  { kind: 'cup', name: 'Флэт уайт на овсяном', sub: '350 мл', price: '300 ₽', times: 14 },
+  { kind: 'cut', name: 'Стрижка бороды', sub: 'Артём', price: '1 900 ₽', times: 3, svc: 's5' },
+  { kind: 'cup', name: 'Капучино', sub: '250 мл', price: '280 ₽', times: 5 }
+];
+const miniCut = '<svg width="20" height="20" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="54" r="9"/><circle cx="18" cy="18" r="9"/><path d="M26 23 63 52M26 49 63 20"/></svg>';
+const miniCup = '<svg width="20" height="20" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 26h38v16a16 16 0 0 1-16 16h-6a16 16 0 0 1-16-16Z"/><path d="M50 30h4a7 7 0 0 1 0 14h-4"/></svg>';
+const freqRows = () => {
+  if (!returning) return '';
+  return `<p class="cap" style="margin:32px 0 4px">Частые заказы</p>${FREQ.map((o, i) => `<button class="row" data-act="freq" data-v="${i}" style="padding:16px 0">
+    <span style="display:flex;align-items:center;gap:14px"><span style="width:40px;height:40px;border-radius:20px;background:var(--g);display:flex;align-items:center;justify-content:center;flex:none">${o.kind === 'cut' ? miniCut : miniCup}</span>
+    <span>${o.name}<small>${o.sub} · ${o.price}</small></span></span>
+    <span style="font-size:13px;color:var(--d);white-space:nowrap">×${o.times}</span></button>`).join('')}`;
+};
+
+V.home = () => {
+  const pts = balance();
+  const pct = returning ? 34 : 6;
+  const left = returning ? 2 : 5;
+  const open = openNow();
+  const nm = esc((S.name || 'Алексей')[0]);
+  return `<div class="scr">
+  <div class="top" style="align-items:center">
+    <button data-act="where" style="display:flex;flex-direction:column;gap:2px;text-align:left">
+      <span style="font-size:16px;font-weight:500">3-я Тверская-Ямская, 7</span>
+      <span style="font-size:13px;color:var(--m);display:flex;align-items:center;gap:6px"><span style="width:6px;height:6px;border-radius:3px;background:${open ? 'var(--e)' : 'var(--d)'}"></span>${open ? 'Открыто · до 22:00' : 'Закрыто · откроемся в 9:00'}</span>
+    </button>
+    <span style="display:flex;gap:8px;align-items:center">
+      <button data-go="notifs" aria-label="Уведомления${now !== 'none' || unread ? ', есть новые' : ''}" style="position:relative;width:44px;height:44px;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>${now !== 'none' || unread ? '<span style="position:absolute;top:10px;right:10px;width:8px;height:8px;border-radius:4px;background:var(--e);box-shadow:0 0 0 2px var(--k)"></span>' : ''}</button>
+      <button data-go="me" aria-label="Профиль" style="width:44px;height:44px;border-radius:22px;background:var(--g);flex:none;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;padding-top:6px">${AVA_ICON(36)}</button>
+    </span>
+  </div>
+
+  <button data-go="loyalty" aria-label="Карта 5:am — как работает программа" class="fade" style="margin-top:24px;width:100%;height:200px;border-radius:24px;background:var(--b);color:#D8C9B2;padding:22px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between">
+    <span style="position:absolute;right:-96px;top:-40px">${ring(280, .8, '#D8C9B2')}</span>
+    <span style="display:flex;justify-content:space-between;align-items:flex-start;width:100%;position:relative">
+      <span class="logo">5<br>:<br>am</span>
+      <span style="font-size:13px;padding:5px 12px;border-radius:99px;background:rgba(216,201,178,.14)">Статус «Ранний» · 5%</span>
+    </span>
+    <span style="display:block;width:100%;position:relative">
+      <span style="display:flex;align-items:baseline;gap:8px"><span style="font:800 40px/1 'Roboto Flex',sans-serif;font-stretch:151%;font-variant-numeric:tabular-nums">${pts.toLocaleString('ru-RU')}</span><span style="font-size:15px;color:var(--e2)">баллов</span></span>
+      <span style="display:block;height:2px;background:rgba(216,201,178,.2);margin-top:14px"><span style="display:block;width:${pct}%;height:2px;background:#D8C9B2"></span></span>
+      <span style="display:flex;justify-content:space-between;align-items:center;margin-top:9px;font-size:13px;color:var(--e2)"><span>До «Свой» — ${left} ${left === 1 ? 'визит' : left < 5 ? 'визита' : 'визитов'}</span><span>Подробнее →</span></span>
+    </span>
+  </button>
+
+  ${statusBlock()}
+
+  <h1 class="T fade" style="margin-top:32px;animation-delay:.1s">Что сегодня?</h1>
+  <div class="fade" style="margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;animation-delay:.18s">
+    <button data-go="coffee" style="height:${now === 'none' ? 228 : 196}px;border-radius:24px;background:var(--g);padding:20px;display:flex;flex-direction:column;justify-content:space-between">
+      ${cupArt('currentColor')}
+      <span><span style="display:block;font:800 18px/1.15 'Roboto Flex',sans-serif;font-stretch:151%;text-transform:uppercase">Заказать<br>кофе</span><span style="display:block;font-size:13px;color:var(--m);margin-top:8px">Меню кофейни</span></span>
+    </button>
+    <button data-go="barber" style="height:${now === 'none' ? 228 : 196}px;border-radius:24px;background:var(--e);color:var(--k);padding:20px;display:flex;flex-direction:column;justify-content:space-between">
+      ${scissorsArt('currentColor')}
+      <span><span style="display:block;font:800 18px/1.15 'Roboto Flex',sans-serif;font-stretch:151%;text-transform:uppercase">Выбрать<br>стрижку</span><span style="display:block;font-size:13px;opacity:.7;margin-top:8px">Сегодня свободно с&nbsp;15:00</span></span>
+    </button>
+  </div>
+  ${freqRows()}
+  </div>${tabbar('home')}`;
+};
+
+V.loyalty = () => {
+  const pts = balance(), visits = returning ? 3 : 0;
+  const L = [
+    ['Ранний', 'С первого визита', '5%', 'баллами со всех покупок', 0],
+    ['Свой', 'От 5 визитов в барбершоп', '7%', 'и кофе к каждой стрижке в подарок', 5],
+    ['5:am', 'От 12 визитов в барбершоп', '10%', 'и первыми — на дропы мерча', 12]
+  ];
+  return `<div class="scr">${back('home')}
+  <h1 class="T" style="margin-top:20px">Программа 5:am</h1>
+  <p class="cap" style="margin:10px 0 0;font-size:15px">Одна карта на барбершоп, кофейню и мерч. Платите — копите баллы, баллами — платите.</p>
+
+  <div style="margin-top:28px;border-radius:24px;background:var(--b);color:#D8C9B2;padding:20px 22px;position:relative;overflow:hidden">
+    <span style="position:absolute;right:-90px;top:-70px">${ring(240, .7, '#D8C9B2')}</span>
+    <span style="display:block;font-size:13px;color:var(--e2);position:relative">Ваш статус · «Ранний»</span>
+    <span style="display:flex;align-items:baseline;gap:8px;margin-top:6px;position:relative"><span style="font:800 34px/1 'Roboto Flex',sans-serif;font-stretch:151%;font-variant-numeric:tabular-nums">${pts.toLocaleString('ru-RU')}</span><span style="font-size:14px;color:var(--e2)">баллов = ${pts.toLocaleString('ru-RU')} ₽</span></span>
+  </div>
+
+  <p class="cap" style="margin:36px 0 4px">Статусы</p>
+  ${L.map(([n, cond, pct, perk, need], i) => {
+    const cur = i === 0, done = visits >= need;
+    return `<div class="row" style="align-items:flex-start;padding:18px 0">
+      <span style="display:flex;gap:14px;align-items:flex-start;flex:1"><span style="width:10px;height:10px;border-radius:5px;margin-top:7px;flex:none;${done ? 'background:var(--e)' : 'border:1px solid var(--s)'}"></span>
+      <span><span style="font:800 16px/1.3 'Roboto Flex',sans-serif;font-stretch:151%;text-transform:uppercase">${n}</span>${cur ? '<span style="font-size:12px;margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--g)">ваш</span>' : ''}<small>${cond} · ${perk}</small>
+      ${!done ? `<span style="display:block;height:2px;background:var(--l);margin-top:10px;width:160px"><span style="display:block;height:2px;width:${Math.round(visits / need * 100)}%;background:var(--e)"></span></span><small style="font-size:12px">${visits} из ${need} визитов</small>` : ''}</span></span>
+      <span style="font:800 18px 'Roboto Flex',sans-serif;font-stretch:151%;flex:none;white-space:nowrap">${pct}</span></div>`;
+  }).join('')}
+
+  <p class="cap" style="margin:36px 0 4px">Как начисляются</p>
+  <div class="row"><span>Стрижки, кофе и мерч<small>Процент по статусу от каждой оплаты</small></span></div>
+  <div class="row"><span>Регистрация<small>Приветственные баллы</small></span><span style="white-space:nowrap">+300</span></div>
+  <div class="row"><span>День рождения<small>Подарок на неделю вокруг даты</small></span><span style="white-space:nowrap">+500</span></div>
+
+  <p class="cap" style="margin:36px 0 4px">Как тратить</p>
+  <div class="row"><span>1 балл = 1 ₽<small>Оплата до 30% чека — стрижки, кофе и мерч</small></span></div>
+  <div class="row"><span>Срок действия<small>12 месяцев с последнего визита</small></span></div>
+  <p class="cap" style="margin:20px 0 0;font-size:13px;color:var(--d)">Статус считается по визитам в барбершоп за последние 12 месяцев.</p>
+  </div>`;
+};
+
+V.me = () => `<div class="scr flat">${back('home')}
+  <div style="margin-top:24px;display:flex;align-items:center;gap:16px"><span style="width:72px;height:72px;border-radius:36px;background:var(--g);flex:none;display:flex;align-items:flex-end;justify-content:center;overflow:hidden" role="img" aria-label="Фото профиля не добавлено">${AVA_ICON(60)}</span>
+  <span><h1 class="T" style="font-size:22px">${esc(S.name || 'Алексей')}</h1><span class="cap">+7 ${esc(fmtPhone(S.phone || '9161234567'))}</span></span></div>
+  <div style="margin-top:36px">
+    <button class="row" data-go="loyalty"><span>Статус и баллы<small>«Ранний» · 5% баллами</small></span><span class="cap">→</span></button>
+    <div class="row"><span>Тема</span><span style="display:flex;gap:6px">${['dark', 'light'].map((t) => `<button data-act="skin" data-v="${t}" aria-pressed="${skin === t}" style="height:36px;padding:0 14px;border-radius:18px;font-size:14px;border:1px solid ${skin === t ? 'var(--e)' : 'var(--s)'};${skin === t ? 'background:var(--e);color:var(--k)' : ''}">${t === 'dark' ? 'Тёмная' : 'Светлая'}</button>`).join('')}</span></div>
+    <div class="row"><span>День рождения<small>${S.bday ? esc(S.bday) : 'Не указан'}</small></span></div>
+    <button class="row" data-act="myvisits"><span>Мои записи<small>${now === 'appt' ? appt.day + ', ' + appt.time : 'Предстоящие и прошлые визиты'}</small></span><span class="cap">→</span></button>
+    <button class="row" data-go="notifs"><span>Уведомления<small>Что присылать</small></span><span class="cap">→</span></button>
+    <button class="row" data-act="where"><span>Адрес и контакты<small>3-я Тверская-Ямская, 7 · 9:00–22:00</small></span><span class="cap">→</span></button>
+    <button class="row" data-act="policy" data-v="me"><span>Политика конфиденциальности</span><span class="cap">→</span></button>
+  </div>
+  <div style="margin-top:auto;padding-top:24px;display:flex;flex-direction:column;gap:2px"><button class="btn ghost" data-act="restart" style="color:var(--e)">Выйти</button><button class="btn ghost" data-act="delopen" style="color:var(--err);height:40px;font-size:14px">Удалить аккаунт</button></div></div>`;
+
+V.chat = () => `<div class="scr flat" style="padding:0">
+  <div style="padding:calc(56px + env(safe-area-inset-top)) 28px 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--g)"><span><b style="display:block;font-weight:500">Администратор 5:am</b><span style="font-size:13px;color:var(--m)">Обычно отвечаем за несколько минут</span></span></div>
+  <div id="msgs" style="flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:10px">
+    ${now === 'appt' ? `<div style="border:1px solid var(--l);border-radius:16px;padding:14px 16px;font-size:14px"><span style="display:block;font-size:12px;color:var(--m)">Ваша запись</span>${appt.day}, ${appt.time} — ${appt.who}</div>` : ''}
+    ${chatMsgs.map((m) => `<div class="msg ${m.me ? 'me' : 'them'}"><p>${esc(m.t)}</p><time>${m.at}</time></div>`).join('')}</div>
+  <div style="display:flex;gap:8px;overflow-x:auto;padding:10px 20px 0;scrollbar-width:none">${['Опаздываю', 'Перенести запись', 'Вопрос по заказу'].map((q) => `<button class="pill" data-act="quickmsg" data-v="${q}">${q}</button>`).join('')}</div>
+  <form id="chatf" style="display:flex;gap:10px;align-items:center;padding:10px 16px calc(112px + env(safe-area-inset-bottom))"><input id="chin" aria-label="Сообщение" placeholder="Сообщение" autocomplete="off" style="flex:1;height:48px;border-radius:24px;background:var(--g);border:0;outline:none;padding:0 18px;font-size:16px"><button aria-label="Отправить" style="width:48px;height:48px;border-radius:24px;background:var(--e);color:var(--k);display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form></div>${tabbar('chat')}`;
+
+const TABS = [
+  ['home', 'Главная', '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/>'],
+  ['barber', 'Барбершоп', '<circle cx="6" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M8.2 8.2 20 18M8.2 15.8 20 6"/>'],
+  ['coffee', 'Кофейня', '<path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v3M12 3v3"/>'],
+  ['goods', 'Штуки', '<path d="M5 8h14l-1 13H6Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'],
+  ['chat', 'Чат', '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/>']
+];
+const tabbar = (on) => `<nav class="tabbar" aria-label="Разделы">${TABS.map(([r, l, p]) => `<button data-go="${r}" class="${r === on ? 'on' : ''}"${r === on ? ' aria-current="page"' : ''}><span style="position:relative;display:flex"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>${r === 'chat' && unread && on !== 'chat' ? '<i aria-label="новое сообщение"></i>' : ''}</span>${l}</button>`).join('')}</nav>`;
+
+// ——— кофейня и «штуки» ———
+const STAR = (x, y, r, c) => `<path d="M${x} ${y - r}C${x + r * .12} ${y - r * .12} ${x + r * .12} ${y - r * .12} ${x + r * .7} ${y}C${x + r * .12} ${y + r * .12} ${x + r * .12} ${y + r * .12} ${x} ${y + r}C${x - r * .12} ${y + r * .12} ${x - r * .12} ${y + r * .12} ${x - r * .7} ${y}C${x - r * .12} ${y - r * .12} ${x - r * .12} ${y - r * .12} ${x} ${y - r}Z" fill="${c}"/>`;
+
+// бумажный стакан цвета бренда или прозрачный стакан для холодных
+const cupSVG = (v, k) => {
+  const id = 'c' + k;
+  if (v === 'iced' || v === 'brew') return `<svg viewBox="0 0 120 160" width="100%" height="100%" aria-hidden="true">
+    <defs><linearGradient id="${id}l" x1="0" y1="0" x2="0" y2="1">${v === 'brew' ? '<stop offset="0" stop-color="#7a4b2c"/><stop offset=".3" stop-color="#3b2010"/><stop offset="1" stop-color="#1e0f07"/>' : '<stop offset="0" stop-color="#e9dcc6"/><stop offset=".35" stop-color="#8a5a3a"/><stop offset=".55" stop-color="#c9a985"/><stop offset="1" stop-color="#efe6d6"/>'}</linearGradient>
+    <linearGradient id="${id}h" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient></defs>
+    <ellipse cx="60" cy="150" rx="34" ry="4" fill="#000" opacity=".45"/>
+    <path d="M70 4 66 60" stroke="#0b0b0b" stroke-width="3" stroke-linecap="round"/>
+    <path d="M27 40h66l-8 106H35Z" fill="url(#${id}l)" opacity=".95"/>
+    <path d="M38 62h10v9H38zM56 56h9v10h-9zM72 64h10v8H72zM44 84h9v8h-9z" fill="#fff" opacity=".28"/>
+    <path d="M27 40h66l-8 106H35Z" fill="url(#${id}h)"/>
+    <path d="M27 40h66l-8 106H35Z" fill="none" stroke="#fff" stroke-opacity=".35"/>
+    <path d="M24 34c0-8 16-12 36-12s36 4 36 12v6H24Z" fill="#fff" opacity=".18" stroke="#fff" stroke-opacity=".4"/>
+    <text x="60" y="104" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="17" font-weight="500" fill="#f4efe6">5:am</text>
+    ${STAR(60, 128, 5, v === 'brew' ? '#D8C9B2' : '#1d1a17')}</svg>`;
+  const [body, ink] = { bord: ['#3A1E21', '#D8C9B2'], beige: ['#D8C9B2', '#1d1a17'], black: ['#0e0d0c', '#D8C9B2'] }[v];
+  return `<svg viewBox="0 0 120 160" width="100%" height="100%" aria-hidden="true">
+    <defs><linearGradient id="${id}s" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".3" stop-color="#fff" stop-opacity=".03"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient></defs>
+    <ellipse cx="60" cy="150" rx="34" ry="4" fill="#000" opacity=".45"/>
+    <path d="M26 40h68l-8 106H34Z" fill="${body}"/>
+    <path d="M26 40h68l-8 106H34Z" fill="url(#${id}s)"/>
+    <rect x="20" y="28" width="80" height="13" rx="4" fill="#0b0b0b"/>
+    <path d="M28 28c2-7 8-9 32-9s30 2 32 9Z" fill="#141414"/>
+    <rect x="20" y="38" width="80" height="2" fill="#000" opacity=".5"/>
+    <text x="60" y="94" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="18" font-weight="500" fill="${ink}">5:am</text>
+    <text x="60" y="114" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="4" font-weight="700" letter-spacing=".8" fill="${ink}" opacity=".8">GOOD COFFEE</text>
+    <text x="60" y="119.5" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="4" font-weight="700" letter-spacing=".8" fill="${ink}" opacity=".8">BETTER DAYS</text>
+    ${STAR(60, 131, 4.5, ink)}</svg>`;
+};
+
+const DRINKS = [
+  { id: 'd1', cat: 'hot', name: 'Эспрессо', ml: 100, price: 180, img: 'cup3', note: 'Двойной · наша обжарка' },
+  { id: 'd2', cat: 'hot', name: 'Американо', ml: 340, price: 220, img: 'cup5', note: 'Эспрессо и горячая вода' },
+  { id: 'd3', cat: 'hot', name: 'Капучино', ml: 250, price: 280, img: 'cup2', note: 'Плотная пена' },
+  { id: 'd4', cat: 'hot', name: 'Флэт уайт', ml: 250, price: 300, img: 'cup1', note: 'Двойной эспрессо, мало пены' },
+  { id: 'd5', cat: 'hot', name: 'Раф', ml: 340, price: 340, img: 'cup6', note: 'Сливки и ваниль' },
+  { id: 'd6', cat: 'hot', name: 'Фильтр', ml: 340, price: 250, img: 'cup4', note: 'Зерно недели' },
+  { id: 'd7', cat: 'cold', name: 'Айс латте', ml: 500, price: 320, img: 'iced', note: 'Молоко на выбор' },
+  { id: 'd8', cat: 'cold', name: 'Колд брю', ml: 500, price: 300, img: 'iced', note: '16 часов настаивания' }
+];
+
+// «штуки»: мерч и уход
+const goodSVG = (kind, k) => {
+  const id = 'g' + k;
+  const shade = `<defs><linearGradient id="${id}s" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient></defs><ellipse cx="60" cy="150" rx="38" ry="4" fill="#000" opacity=".45"/>`;
+  const word = (x, y, s, c) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="${s}" font-weight="500" fill="${c}">5:am</text>`;
+  const tee = (b, c) => `<path d="M38 26 16 38l8 22 10-5v87h52V55l10 5 8-22-22-12c-3 7-10 11-20 11s-17-4-20-11Z" fill="${b}"/><path d="M38 26 16 38l8 22 10-5v87h52V55l10 5 8-22-22-12c-3 7-10 11-20 11s-17-4-20-11Z" fill="url(#${id}s)"/>${word(60, 82, 13, c)}${STAR(60, 96, 3.5, c)}`;
+  return `<svg viewBox="0 0 120 160" width="100%" height="100%" aria-hidden="true">${shade}${({
+    teeB: tee('#3A1E21', '#D8C9B2'),
+    teeE: tee('#D8C9B2', '#1d1a17'),
+    cap: `<path d="M16 108C16 80 32 60 56 60c22 0 36 16 38 42v6Z" fill="#0e0d0c"/><path d="M16 108C16 80 32 60 56 60c22 0 36 16 38 42v6Z" fill="url(#${id}s)"/><path d="M56 61c-8 12-10 30-8 47" stroke="#000" stroke-opacity=".45" fill="none"/><path d="M60 104h46c8 0 8 8 0 9-14 3-34 3-50-1Z" fill="#1c1b1a"/><circle cx="56" cy="60" r="2.4" fill="#1c1b1a"/>${word(36, 94, 11, '#D8C9B2')}${STAR(36, 78, 2.8, '#D8C9B2')}`,
+    tote: `<path d="M42 50c0-22 36-22 36 0" fill="none" stroke="#2a2522" stroke-width="4"/><path d="M26 50h68l6 92H20Z" fill="#c9b89c"/><path d="M26 50h68l6 92H20Z" fill="url(#${id}s)"/>${word(60, 104, 16, '#1d1a17')}${STAR(60, 124, 4, '#1d1a17')}`,
+    jar: `<rect x="28" y="72" width="64" height="16" rx="5" fill="#0e0d0c"/><rect x="24" y="86" width="72" height="54" rx="10" fill="#3A1E21"/><rect x="24" y="86" width="72" height="54" rx="10" fill="url(#${id}s)"/>${word(60, 114, 13, '#D8C9B2')}<text x="60" y="126" text-anchor="middle" font-family="IBM Plex Sans" font-size="4.5" letter-spacing=".8" fill="#D8C9B2" opacity=".8">STRONG HOLD</text>`,
+    oil: `<rect x="53" y="22" width="14" height="12" rx="2" fill="#0e0d0c"/><path d="M56 34h8v8l8 6v92H48V48l8-6Z" fill="#2b1a12"/><path d="M48 70h24v60H48Z" fill="#D8C9B2"/><path d="M56 34h8v8l8 6v92H48V48l8-6Z" fill="url(#${id}s)"/>${word(60, 96, 8, '#1d1a17')}<text x="60" y="106" text-anchor="middle" font-family="IBM Plex Sans" font-size="3.6" letter-spacing=".6" fill="#1d1a17">BEARD OIL</text>${STAR(60, 116, 3, '#1d1a17')}`,
+    tube: `<path d="M40 30h40l-4 106H44Z" fill="#D8C9B2"/><rect x="46" y="130" width="28" height="14" rx="3" fill="#0e0d0c"/><path d="M40 30h40l-4 106H44Z" fill="url(#${id}s)"/><rect x="40" y="26" width="40" height="6" rx="1" fill="#bfae94"/>${word(60, 78, 11, '#1d1a17')}<text x="60" y="88" text-anchor="middle" font-family="IBM Plex Sans" font-size="3.8" letter-spacing=".6" fill="#1d1a17">HAIR & BEARD WASH</text>${STAR(60, 100, 3, '#1d1a17')}`,
+    beans: `<path d="M30 40h60l4 100H26Z" fill="#0e0d0c"/><path d="M30 40l6-10h48l6 10Z" fill="#1a1918"/><path d="M30 40h60l4 100H26Z" fill="url(#${id}s)"/>${word(60, 90, 14, '#D8C9B2')}<text x="60" y="102" text-anchor="middle" font-family="IBM Plex Sans" font-size="4.5" letter-spacing=".8" fill="#D8C9B2" opacity=".8">ESPRESSO BLEND</text>${STAR(60, 118, 4, '#D8C9B2')}`
+  })[kind]}</svg>`;
+};
+
+const GOODS = [
+  { id: 'g1', cat: 'merch', name: 'Футболка oversize', spec: 'Бордовая · терновый венец', price: 4900, img: 'tee1' },
+  { id: 'g2', cat: 'merch', name: 'Футболка oversize', spec: 'Кремовая · шипы', price: 4900, img: 'tee2' },
+  { id: 'g3', cat: 'merch', name: 'Кепка 9FIFTY', spec: 'Бордовая · Classic logo', price: 3500, img: 'cap1' },
+  { id: 'g4', cat: 'merch', name: 'Кепка 9FIFTY', spec: 'Кремовая · Vertical logo', price: 3500, img: 'cap2' },
+  { id: 'g5', cat: 'care', name: 'Помада для укладки', spec: 'Сильная фиксация · 100 мл', price: 1900, art: 'jar' },
+  { id: 'g6', cat: 'care', name: 'Масло для бороды', spec: '30 мл', price: 1700, art: 'oil' },
+  { id: 'g7', cat: 'care', name: 'Шампунь для волос и бороды', spec: '250 мл', price: 1500, art: 'tube' },
+  { id: 'g8', cat: 'merch', name: 'Кофе в зёрнах', spec: 'Наш эспрессо-бленд · 250 г', price: 1200, art: 'beans' }
+];
+
+// корзина с вариантами: ключ = id или id|вариант
+const cart = {};
+const META = {};                 // key -> { opts: [подписи], extra: доплата }
+let coffeeCat = 'hot', goodsCat = 'all';
+const rubF = (n) => n.toLocaleString('ru-RU') + ' ₽';
+const ALL_ITEMS = () => [...DRINKS, ...GOODS];
+const itemOf = (id) => ALL_ITEMS().find((x) => x.id === id);
+const baseOf = (k) => k.split('|')[0];
+const linePrice = (k) => itemOf(baseOf(k)).price + (META[k]?.extra || 0);
+const keysFor = (ids) => Object.keys(cart).filter((k) => ids.includes(baseOf(k)));
+const cartSum = (ids) => keysFor(ids).reduce((a, k) => a + cart[k] * linePrice(k), 0);
+const cartCnt = (ids) => keysFor(ids).reduce((a, k) => a + cart[k], 0);
+const addLine = (id, opts = [], extra = 0, qty = 1) => {
+  const k = opts.length ? id + '|' + opts.join('·') : id;
+  cart[k] = (cart[k] || 0) + qty; META[k] = { opts, extra };
+};
+const decLine = (id) => {
+  const ks = keysFor([id]); if (!ks.length) return;
+  const k = ks.includes(id) ? id : ks[ks.length - 1];
+  cart[k]--; if (!cart[k]) { delete cart[k]; delete META[k]; }
+};
+
+// ошибки для показа
+const ERR = { net: false, pay: false, slot: false, kassa: false };
+
+// товары: размеры и описания
+const GOOD_INFO = {
+  g1: { sizes: ['S', 'M', 'L', 'XL', 'XXL'], fit: 'Оверсайз — берите свой обычный размер', about: 'Плотный хлопок 240 г/м². Спереди небольшой логотип, на спине — терновый венец.' },
+  g2: { sizes: ['S', 'M', 'L', 'XL', 'XXL'], fit: 'Оверсайз — берите свой обычный размер', about: 'Плотный хлопок 240 г/м². Спереди логотип, на спине — вертикальная линия шипов.' },
+  g3: { sizes: ['Один размер'], fit: 'Регулируется застёжкой сзади', about: 'Кепка 9FIFTY с прямым козырьком, вышивка «5:am» спереди и BARBER COFFEE сзади.' },
+  g4: { sizes: ['Один размер'], fit: 'Регулируется застёжкой сзади', about: 'Кепка 9FIFTY с прямым козырьком, вертикальный логотип «5 : am».' },
+  g5: { about: 'Сильная фиксация с матовым финишем. Мастер подскажет, сколько брать на вашу длину.' },
+  g6: { about: 'Смягчает бороду и кожу под ней. 2–3 капли после душа.' },
+  g7: { about: 'Мягкий шампунь для волос и бороды на каждый день.' },
+  g8: { sizes: ['В зёрнах', 'Под эспрессо', 'Под фильтр'], label: 'Помол', fit: 'Смелем в кофейне перед выдачей', about: 'Наш эспрессо-бленд — тот же, что варим в кофейне.' }
+};
+
+// напитки: что можно настроить
+const MILKY = ['d3', 'd4', 'd5', 'd7'];
+const drinkGroups = (d) => {
+  const g = [];
+  if (d.cat === 'hot' && d.id !== 'd1') g.push(['Объём', [['Стандарт ' + d.ml + ' мл', 0], [(d.ml + 100) + ' мл', 60]]]);
+  if (MILKY.includes(d.id)) g.push(['Молоко', [['Обычное', 0], ['Овсяное', 60], ['Миндальное', 60], ['Безлактозное', 40]]]);
+  g.push(['Сироп', [['Без сиропа', 0], ['Ваниль', 40], ['Карамель', 40], ['Солёная карамель', 40]]]);
+  if (d.cat === 'hot') g.push(['Крепость', [['Как обычно', 0], ['+ эспрессо', 70], ['Без кофеина', 0]]]);
+  return g;
+};
+const DR = { id: null, pick: [], note: '' };
+const GD = { id: null, size: null, qty: 1 };
+
+const pcard = (it, i, art, label, sub) => {
+  const q = cartCnt([it.id]);
+  const off = ERR.kassa && it.id[0] === 'd';
+  const needsChoice = GOOD_INFO[it.id]?.sizes && GOOD_INFO[it.id].sizes.length > 1;
+  return `<div class="pc">
+    <button class="pc-open" data-act="open" data-v="${it.id}" aria-label="${it.name} — подробнее">
+      <span class="pc-stage${it.img ? ' ph' : ''}">${it.img ? `<img src="img/${it.img}.jpg" alt="" loading="lazy">` : art}</span>
+      <span class="pc-meta" style="padding-bottom:0"><span class="pc-idx">${label}</span>
+      <span class="pc-name">${it.name}</span><span class="pc-sub">${sub}</span></span></button>
+    <div class="pc-meta" style="padding-top:0"><span class="pc-buy"><b>${rubF(it.price)}</b>${off ? '' : q ? `<span class="pc-q"><button data-act="dec" data-v="${it.id}" aria-label="Убрать: ${it.name}">−</button><span>${q}</span><button data-act="${needsChoice ? 'open' : 'inc'}" data-v="${it.id}" aria-label="Ещё: ${it.name}">+</button></span>` : `<button class="pc-add" data-act="${needsChoice ? 'open' : 'inc'}" data-v="${it.id}" aria-label="${needsChoice ? 'Выбрать размер' : 'Добавить'}: ${it.name}">+</button>`}</span></div></div>`;
+};
+
+const orderBar = (ids, label) => {
+  const n = cartCnt(ids);
+  if (!n || (ERR.kassa && label !== 'Корзина')) return '';
+  return `<button class="obar" data-act="checkout" data-v="${label}"><span>${label} · ${n} ${n % 10 === 1 && n % 100 !== 11 ? 'позиция' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'позиции' : 'позиций'}</span><b>${rubF(cartSum(ids))}</b></button>`;
+};
+
+V.coffee = () => {
+  const list = DRINKS.filter((d) => d.cat === coffeeCat);
+  const has = cartCnt(DRINKS.map((d) => d.id)) && !ERR.kassa;
+  return `<div class="scr" style="padding-bottom:${has ? 190 : 120}px">
+  <h1 class="T">Кофейня</h1>
+  ${chairMode && now === 'appt' ? `<p class="cap" style="margin:8px 0 0">К креслу · ${appt.day.toLowerCase()}, ${appt.time} — принесём к началу стрижки · <button data-act="nochair" style="text-decoration:underline;color:var(--e)">обычный заказ</button></p>` : '<p class="cap" style="margin:8px 0 0">3-я Тверская-Ямская, 7 · оплатите и заберите у стойки</p>'}
+  ${ERR.kassa ? `<div class="warn" role="alert"><b>Онлайн-заказ временно недоступен</b><span>Касса кофейни не на связи, поэтому заказ бариста не увидит. Закажите у стойки — баллы начислим по номеру телефона.</span></div>` : ''}
+  <div class="cats">${[['hot', 'Горячие'], ['cold', 'Холодные']].map(([k, l]) => `<button data-act="ccat" data-v="${k}" class="${coffeeCat === k ? 'on' : ''}" aria-pressed="${coffeeCat === k}">${l}</button>`).join('')}</div>
+  <div class="pgrid">${list.map((d, i) => pcard(d, i, '', `${String(DRINKS.indexOf(d) + 1).padStart(2, '0')} / ${d.ml} МЛ`, d.note)).join('')}</div>
+  </div>${orderBar(DRINKS.map((d) => d.id), chairMode && now === 'appt' ? 'К креслу' : 'Заказ')}${tabbar('coffee')}`;
+};
+
+V.goods = () => {
+  const list = GOODS.filter((g) => goodsCat === 'all' || g.cat === goodsCat);
+  return `<div class="scr" style="padding-bottom:${cartCnt(GOODS.map((g) => g.id)) ? 190 : 120}px">
+  <h1 class="T">Штуки</h1>
+  <p class="cap" style="margin:8px 0 0">Мерч и уход — заберите на стойке или после стрижки</p>
+  <div class="cats">${[['all', 'Всё'], ['merch', 'Мерч'], ['care', 'Уход']].map(([k, l]) => `<button data-act="gcat" data-v="${k}" class="${goodsCat === k ? 'on' : ''}" aria-pressed="${goodsCat === k}">${l}</button>`).join('')}</div>
+  <div class="pgrid">${list.map((g, i) => pcard(g, i, g.art ? goodSVG(g.art, g.id) : '', `${String(GOODS.indexOf(g) + 1).padStart(2, '0')} / ${g.cat === 'care' ? 'УХОД' : 'МЕРЧ'}`, g.spec)).join('')}</div>
+  </div>${orderBar(GOODS.map((g) => g.id), 'Корзина')}${tabbar('goods')}`;
+};
+
+// ——— карточка товара ———
+V.product = () => {
+  const g = itemOf(GD.id); if (!g) return V.goods();
+  const info = GOOD_INFO[g.id] || {};
+  const sizes = info.sizes || null;
+  const one = sizes && sizes.length === 1;
+  const ready = !sizes || one || GD.size;
+  return `<div class="scr" style="padding:0 0 150px">
+  <div class="pd-stage${g.img ? ' ph' : ''}">${g.img ? `<img src="img/${g.img}.jpg" alt="${g.name}">` : `<span style="width:200px;height:260px;display:block">${goodSVG(g.art, g.id + 'p')}</span>`}
+    <button class="back pd-back" data-go="goods" aria-label="Назад">${icon.back}</button></div>
+  <div style="padding:24px 28px 0">
+    <span class="pc-idx">${g.cat === 'care' ? 'Уход' : 'Мерч'}</span>
+    <h1 class="T" style="margin-top:6px">${g.name}</h1>
+    <p class="cap" style="margin:6px 0 0">${g.spec}</p>
+    <div style="font:800 26px 'Roboto Flex',sans-serif;font-stretch:151%;margin-top:14px">${rubF(g.price)}</div>
+    <p style="margin:16px 0 0;font-size:15px;line-height:1.5">${info.about || ''}</p>
+    ${sizes ? `<div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:28px"><span class="cap">${info.label || 'Размер'}</span>${info.fit ? `<span style="font-size:12px;color:var(--m)">${info.fit}</span>` : ''}</div>
+    <div class="szs">${sizes.map((s) => `<button class="sz${(one || GD.size === s) ? ' on' : ''}" data-act="gsize" data-v="${s}" aria-pressed="${one || GD.size === s}"${one ? ' disabled' : ''}>${s}</button>`).join('')}</div>
+    ${!ready && GD.tried ? `<p style="margin:10px 0 0;font-size:13px;color:var(--err)">Выберите ${(info.label || 'размер').toLowerCase()}</p>` : ''}` : ''}
+    <div class="row" style="margin-top:28px"><span>Количество</span><span class="pc-q" style="background:none;color:var(--e);border:1px solid var(--s)"><button data-act="gqty" data-v="-1" aria-label="Меньше">−</button><span>${GD.qty}</span><button data-act="gqty" data-v="1" aria-label="Больше">+</button></span></div>
+    <div class="row"><span>Где забрать<small>На стойке администратора, 3-я Тверская-Ямская, 7 — или после стрижки</small></span></div>
+  </div></div>
+  <div class="bkbar" style="padding-bottom:calc(30px + env(safe-area-inset-bottom))"><button class="btn${ready ? '' : ' soft'}" data-act="gadd">${ready ? `В корзину · ${rubF(g.price * GD.qty)}` : `Выберите ${(info.label || 'размер').toLowerCase()}`}</button></div>`;
+};
+
+// ——— настройка напитка ———
+V.drink = () => {
+  const d = itemOf(DR.id); if (!d) return V.coffee();
+  const groups = drinkGroups(d);
+  const extra = groups.reduce((a, [, o], i) => a + o[DR.pick[i] || 0][1], 0);
+  const chosen = groups.map(([, o], i) => DR.pick[i] ? o[DR.pick[i]][0] : null).filter(Boolean);
+  return `<div class="scr" style="padding:0 0 150px">
+  <div class="pd-stage ph" style="height:330px"><img src="img/${d.img}.jpg" alt="${d.name}"><button class="back pd-back" data-go="coffee" aria-label="Назад">${icon.back}</button></div>
+  <div style="padding:24px 28px 0">
+    <span class="pc-idx">${d.ml} мл · ${d.cat === 'hot' ? 'горячий' : 'холодный'}</span>
+    <h1 class="T" style="margin-top:6px">${d.name}</h1>
+    <p class="cap" style="margin:6px 0 0">${d.note}</p>
+    ${groups.map(([t, o], gi) => `<p class="cap" style="margin:26px 0 10px">${t}</p><div class="szs" style="flex-wrap:wrap">${o.map(([l, p], oi) => `<button class="sz${(DR.pick[gi] || 0) === oi ? ' on' : ''}" data-act="dopt" data-g="${gi}" data-v="${oi}" aria-pressed="${(DR.pick[gi] || 0) === oi}">${l}${p ? ` <small>+${p}</small>` : ''}</button>`).join('')}</div>`).join('')}
+    <label class="field" style="margin-top:26px"><span class="cap">Комментарий бариста</span><input class="inp" id="dnote" style="font-size:16px;height:44px" placeholder="Например, погорячее" value="${esc(DR.note)}"></label>
+  </div></div>
+  <div class="bkbar" style="padding-bottom:calc(30px + env(safe-area-inset-bottom))">
+    <p>${chosen.length ? chosen.join(' · ') : 'Классический рецепт'}</p>
+    ${ERR.kassa ? '<button class="btn soft" data-act="soon" data-v="Онлайн-заказ">Онлайн-заказ временно недоступен</button>' : `<button class="btn" data-act="dadd">Добавить · ${rubF(d.price + extra)}</button>`}</div>`;
+};
+
+// ——— барбершоп: мастера, услуги, время, подтверждение ———
+// Цены — с карточки Chop x Chop на Яндекс Картах (как ориентир), две колонки: мастер / старший мастер.
+const SERVICES = [
+  { cat: 'Стрижки', items: [['s1', 'Стрижка', 3100, 3500], ['s2', 'Удлинённая стрижка', 3100, 3500], ['s3', 'Под машинку', 1700, 1900, '1–2 насадки, мытьё головы'], ['s4', 'Детская стрижка', 2500, 2700, 'От 5 до 12 лет']] },
+  { cat: 'Борода', items: [['s5', 'Стрижка бороды', 1700, 1900]] },
+  { cat: 'Комплексы', items: [['s6', 'Стрижка + борода', 4800, 5400], ['s7', 'Машинка + борода', 3400, 3800]] },
+  { cat: 'Укладка', items: [['s8', 'Укладка', 1700, 1900]] }
+];
+const SVC = Object.fromEntries(SERVICES.flatMap((c) => c.items.map(([id, name, p, ps, note]) => [id, { id, name, p, ps, note, cat: c.cat }])));
+const BARBERS = [
+  { id: 'any', name: 'Любой', level: 'Ближайшее время', senior: false },
+  { id: 'artem', name: 'Артём', level: 'Старший мастер', senior: true },
+  { id: 'danya', name: 'Даня', level: 'Мастер', senior: false },
+  { id: 'ilya', name: 'Илья', level: 'Мастер', senior: false },
+  { id: 'mark', name: 'Марк', level: 'Старший мастер', senior: true }
+];
+const BK = { master: 'any', svc: 's1', day: 0, slot: null };
+const WD = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+const MON = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+const WDF = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
+const mskNow = () => new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Moscow' }));
+const days = () => { const t = mskNow(); return [...Array(10)].map((_, i) => { const d = new Date(t); d.setDate(t.getDate() + i); return d; }); };
+const SLOTS = ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00'];
+// занятость — псевдослучайная, но стабильная для дня и мастера
+const TAKEN = new Set();
+const busy = (dayI, slotI) => { if (TAKEN.has(BK.master + '|' + dayI + '|' + slotI)) return true; const m = BARBERS.findIndex((b) => b.id === BK.master); const h = (dayI * 7 + slotI * 13 + m * 5) % 9; return h < 4; };
+const slotPast = (dayI, slotI) => { if (dayI) return false; const n = mskNow(); return +SLOTS[slotI].slice(0, 2) <= n.getHours(); };
+const priceOf = () => { const s = SVC[BK.svc]; const m = BARBERS.find((b) => b.id === BK.master); return m.senior ? s.ps : s.p; };
+const masterFor = () => { if (BK.master !== 'any') return BARBERS.find((b) => b.id === BK.master); return BARBERS[2 + ((BK.day + (BK.slot || 0)) % 2)]; };
+
+V.barber = () => {
+  const m = BARBERS.find((b) => b.id === BK.master);
+  const D = days();
+  const anySenior = m.id === 'any';
+  return `<div class="scr" style="padding-bottom:${BK.slot !== null ? 200 : 120}px">
+  <h1 class="T">${resched ? 'Перенос записи' : 'Барбершоп'}</h1>
+  ${resched ? `<div class="warn" style="border-color:var(--s)"><b>Сейчас: ${resched.day.toLowerCase()}, ${resched.time} · ${resched.who}</b><span>Выберите новое время — старая запись отменится автоматически. <button data-act="noresched" style="text-decoration:underline;color:var(--e)">Не переносить</button></span></div>` : ''}
+  <p class="cap" style="margin:8px 0 0">3-я Тверская-Ямская, 7 · ежедневно 9:00–22:00</p>
+
+  <p class="cap" style="margin:28px 0 12px">Мастер</p>
+  <div class="mrow">${BARBERS.map((b) => `<button class="mst${BK.master === b.id ? ' on' : ''}" data-act="bmaster" data-v="${b.id}" aria-pressed="${BK.master === b.id}">
+    <span class="mav">${b.id === 'any' ? '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><circle cx="16.5" cy="9" r="2.6"/><path d="M3.5 19c.7-2.8 2.8-4.3 5.5-4.3s4.8 1.5 5.5 4.3M14.5 14.6c2.5-.2 4.6 1 5.5 3.6"/></svg>' : AVA_ICON(50)}</span>
+    <span class="mnm">${b.name}</span><span class="mlv">${b.level}</span></button>`).join('')}</div>
+  ${m.id !== 'any' ? `<button class="cap" data-act="mopen" data-v="${m.id}" style="margin-top:12px;color:var(--e)">${m.name}: работы, о мастере, ближайшие окна →</button>` : ''}
+
+  <p class="cap" style="margin:32px 0 0">Услуга${anySenior ? ' · цена зависит от мастера' : m.senior ? ' · цены старшего мастера' : ''}</p>
+  ${SERVICES.map((c) => `<p class="svc-cat">${c.cat}</p>${c.items.map(([id, name, p, ps, note]) => `<button class="row svc" data-act="bsvc" data-v="${id}" aria-pressed="${BK.svc === id}">
+      <span style="display:flex;gap:14px;align-items:center"><span class="radio${BK.svc === id ? ' on' : ''}"></span><span>${name}${note ? `<small>${note}</small>` : ''}</span></span>
+      <span class="svc-p">${anySenior ? `${rubF(p)}<small>${rubF(ps)} у старшего</small>` : rubF(m.senior ? ps : p)}</span></button>`).join('')}`).join('')}
+
+  <p class="cap" style="margin:32px 0 12px">Когда</p>
+  <div class="dstrip">${D.map((d, i) => `<button class="dd${BK.day === i ? ' on' : ''}" data-act="bday" data-v="${i}" aria-pressed="${BK.day === i}"><small>${i === 0 ? 'сегодня' : i === 1 ? 'завтра' : WD[d.getDay()]}</small><b>${d.getDate()}</b></button>`).join('')}</div>
+  <div class="tgrid">${SLOTS.map((t, i) => { const off = busy(BK.day, i) || slotPast(BK.day, i); return `<button class="tt${BK.slot === i ? ' on' : ''}" data-act="bslot" data-v="${i}"${off ? ' disabled aria-disabled="true"' : ''}>${t}</button>`; }).join('')}</div>
+  ${SLOTS.every((_, i) => busy(BK.day, i) || slotPast(BK.day, i)) ? '<p class="cap" style="margin:12px 0 0">На этот день мест нет — выберите другой</p>' : ''}
+  </div>
+  ${BK.slot !== null ? `<div class="bkbar"><p>${SVC[BK.svc].name} · ${masterFor().name}${BK.master === 'any' ? ' (свободен)' : ''} · ${(BK.day === 0 ? 'сегодня' : BK.day === 1 ? 'завтра' : WD[D[BK.day].getDay()] + ', ' + D[BK.day].getDate() + ' ' + MON[D[BK.day].getMonth()])}, ${SLOTS[BK.slot]}</p><button class="btn" data-act="book">Записаться · ${rubF(priceOf())}</button></div>` : ''}
+  ${tabbar('barber')}
+  ${BK.conflict ? `<div class="sheet-bg" data-act="cclose"></div><div class="sheet" role="dialog" aria-label="Время заняли">
+    <h2 class="T" style="font-size:20px">Это время только что заняли</h2>
+    <p class="cap" style="margin:8px 0 0;font-size:15px">Пока вы выбирали, на ${SLOTS[BK.conflict.slot]} записался другой гость. Ближайшее свободное у мастера ${masterFor().name}:</p>
+    <div class="tgrid" style="margin-top:16px">${nearestFor(BK.master).slice(0, 4).map(([d, i]) => `<button class="tt" data-act="cpick" data-d="${d}" data-v="${i}" style="height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15"><span>${SLOTS[i]}</span><small style="font-size:11px;color:var(--m)">${d === 0 ? 'сегодня' : d === 1 ? 'завтра' : WD[D[d].getDay()] + ' ' + D[d].getDate()}</small></button>`).join('')}</div>
+    <button class="btn ghost" data-act="cclose" style="margin-top:8px">Выбрать другое время</button></div>` : ''}`;
+};
+
+V.booked = () => `<div class="scr flat" style="padding-top:calc(96px + env(safe-area-inset-top))">
+  <span style="width:56px;height:56px;border-radius:28px;background:var(--e);color:var(--k);display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>
+  <p class="cap" style="margin:28px 0 0">${wasResched ? 'Запись перенесена' : 'Вы записаны'} · ${appt.day}</p>
+  <div style="font:800 64px/1 'Roboto Flex',sans-serif;font-stretch:151%;font-variant-numeric:tabular-nums;margin-top:8px">${appt.time}</div>
+  <p style="font-size:17px;margin:14px 0 0">${appt.what} — ${appt.who}</p>
+  <p class="cap" style="margin:6px 0 0">${appt.price} · оплата после визита, можно баллами</p>
+  <div style="margin-top:32px">
+    <div class="row"><span>Напомним за 2 часа<small>Уведомлением — подтвердить или перенести</small></span></div>
+    <button class="row" data-act="chair"><span>Кофе к креслу<small>Закажите заранее — принесём к началу стрижки</small></span><span class="cap">→</span></button>
+    <button class="row" data-act="where"><span>3-я Тверская-Ямская, 7<small>Как добраться</small></span><span class="cap">→</span></button>
+  </div>
+  <div style="margin-top:auto;padding-top:24px;display:flex;flex-direction:column;gap:4px">
+    <button class="btn" data-go="home">На главную</button>
+    <button class="btn ghost" data-act="cancelbk">Отменить запись</button>
+  </div></div>`;
+
+// ——— оплата: один экран для кофе, кофе к креслу, штук и визита ———
+const BAL = { false: 300, true: 1240 };
+const balance = () => BAL[returning];
+let chairMode = false;           // кофе к креслу к ближайшей записи
+let orderNo = 27;
+const PAY = { ctx: null, items: [], back: 'home', usePts: false, tip: 1, method: 'sbp', busy: false, res: null };
+const TIPS = [0, 5, 10, 15];
+
+const startPay = (ctx) => {
+  PAY.ctx = ctx; PAY.usePts = false; PAY.tip = 1; PAY.method = 'sbp'; PAY.busy = false; PAY.res = null;
+  if (ctx === 'visit') {
+    PAY.items = [{ name: appt.what, sub: appt.who + ' · ' + appt.day.toLowerCase(), qty: 1, price: appt.priceN || 4800 }];
+    PAY.back = 'home';
+  } else {
+    const pool = ctx === 'goods' ? GOODS : DRINKS;
+    PAY.items = keysFor(pool.map((x) => x.id)).map((k) => { const x = itemOf(baseOf(k)); return { key: k, name: x.name, sub: [...(META[k]?.opts || []), x.ml ? x.ml + ' мл' : x.spec].filter(Boolean).join(' · '), qty: cart[k], price: linePrice(k) }; });
+    PAY.back = ctx === 'goods' ? 'goods' : 'coffee';
+  }
+  go('pay');
+};
+const payCalc = () => {
+  const sub = PAY.items.reduce((a, i) => a + i.price * i.qty, 0);
+  const pts = PAY.usePts ? Math.min(balance(), Math.floor(sub * 0.3)) : 0;
+  const tip = PAY.ctx === 'visit' ? Math.round(sub * TIPS[PAY.tip] / 100 / 10) * 10 : 0;
+  const total = sub - pts + tip;
+  const earn = Math.round((sub - pts) * 0.05);
+  return { sub, pts, tip, total, earn };
+};
+const CTX = {
+  coffee: ['Кофейня', 'Оплатите — и назовите номер заказа у стойки'],
+  chair: ['Кофе к креслу', () => `Принесём к началу стрижки · ${appt.day.toLowerCase()}, ${appt.time}`],
+  goods: ['Штуки', 'Заберите на стойке администратора или после стрижки'],
+  visit: ['Визит', 'Спасибо, что пришли. Оплатить можно прямо отсюда']
+};
+
+V.pay = () => {
+  if (!PAY.ctx) return V.home();
+  const c = payCalc();
+  const [title, subRaw] = CTX[PAY.ctx];
+  const sub = typeof subRaw === 'function' ? subRaw() : subRaw;
+  return `<div class="scr" style="padding-bottom:130px">${back(PAY.back)}
+  <h1 class="T" style="margin-top:20px">Оплата</h1>
+  <p class="cap" style="margin:8px 0 0">${title} · ${sub}</p>
+
+  <div style="margin-top:24px">${PAY.items.map((i) => `<div class="row" style="padding:16px 0"><span>${i.name}${i.qty > 1 ? ` <span class="mut">× ${i.qty}</span>` : ''}<small>${i.sub}</small></span><span style="white-space:nowrap;font-variant-numeric:tabular-nums">${rubF(i.price * i.qty)}</span></div>`).join('')}</div>
+
+  ${PAY.ctx === 'visit' ? `<p class="cap" style="margin:28px 0 12px">Чаевые мастеру ${appt.who === 'Любой' ? '' : appt.who}</p>
+  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">${TIPS.map((t, i) => `<button class="tipb${PAY.tip === i ? ' on' : ''}" data-act="ptip" data-v="${i}" aria-pressed="${PAY.tip === i}">${t ? t + '%' : 'Без'}${t ? `<small>${rubF(Math.round(c.sub * t / 100 / 10) * 10)}</small>` : ''}</button>`).join('')}</div>
+  <p class="cap" style="margin:10px 0 0;font-size:12px">Чаевые целиком уходят мастеру</p>` : ''}
+
+  <div style="margin-top:28px">
+    <button class="row" data-act="ppts" role="switch" aria-checked="${PAY.usePts}"><span>Списать баллы<small>Доступно ${balance().toLocaleString('ru-RU')} · до 30% чека${PAY.usePts ? ` · спишем ${c.pts.toLocaleString('ru-RU')}` : ''}</small></span><span class="sw${PAY.usePts ? ' on' : ''}"></span></button>
+  </div>
+
+  <p class="cap" style="margin:28px 0 8px">Способ оплаты</p>
+  ${[['sbp', 'СБП', 'Откроется приложение вашего банка'], ['card', 'Банковская карта', 'Мир, Visa, Mastercard российских банков']].map(([k, l, d]) => `<button class="row" data-act="pmethod" data-v="${k}" aria-pressed="${PAY.method === k}" style="padding:15px 0"><span style="display:flex;gap:14px;align-items:center"><span class="radio${PAY.method === k ? ' on' : ''}"></span><span>${l}<small>${d}</small></span></span></button>`).join('')}
+
+  <div style="margin-top:24px;display:flex;flex-direction:column;gap:6px;font-size:15px">
+    <div style="display:flex;justify-content:space-between"><span class="mut">Сумма</span><span>${rubF(c.sub)}</span></div>
+    ${c.pts ? `<div style="display:flex;justify-content:space-between"><span class="mut">Баллами</span><span>− ${rubF(c.pts)}</span></div>` : ''}
+    ${c.tip ? `<div style="display:flex;justify-content:space-between"><span class="mut">Чаевые</span><span>+ ${rubF(c.tip)}</span></div>` : ''}
+    <div style="display:flex;justify-content:space-between;color:var(--m);font-size:13px"><span>Начислим баллами</span><span>+ ${c.earn.toLocaleString('ru-RU')}</span></div>
+  </div></div>
+  <div class="bkbar" style="padding-bottom:calc(30px + env(safe-area-inset-bottom))"><button class="btn${PAY.busy ? ' off' : ''}" data-act="paynow">${PAY.busy ? '<span class="spin" aria-hidden="true"></span>Открываем банк…' : `Оплатить ${rubF(c.total)}`}</button></div>`;
+};
+
+V.paid = () => {
+  const r = PAY.res;
+  if (!r) return V.home();
+  const head = { coffee: 'Заказ оплачен', chair: 'Кофе заказан', goods: 'Заказ оплачен', visit: 'Спасибо!' }[r.ctx];
+  const big = r.ctx === 'coffee' || r.ctx === 'goods' ? '№ ' + r.no : r.ctx === 'chair' ? appt.time : rubF(r.total);
+  const line = {
+    coffee: 'Назовите номер у стойки — бариста отдаст ваш заказ',
+    chair: `Принесём к креслу к началу стрижки — ${appt.day.toLowerCase()}`,
+    goods: 'Заберите на стойке администратора — назовите номер заказа',
+    visit: `Оплачено · чаевые мастеру ${r.tip ? rubF(r.tip) : 'не добавлены'}`
+  }[r.ctx];
+  return `<div class="scr flat" style="padding-top:calc(96px + env(safe-area-inset-top))">
+  <span style="width:56px;height:56px;border-radius:28px;background:var(--e);color:var(--k);display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>
+  <p class="cap" style="margin:28px 0 0">${head}</p>
+  <div style="font:800 56px/1.05 'Roboto Flex',sans-serif;font-stretch:151%;font-variant-numeric:tabular-nums;margin-top:8px">${big}</div>
+  <p style="font-size:17px;margin:14px 0 0">${line}</p>
+  <p class="cap" style="margin:8px 0 0">${r.items}</p>
+  <div style="margin-top:28px">
+    <div class="row"><span>Баллы<small>${r.pts ? `Списали ${r.pts.toLocaleString('ru-RU')} · ` : ''}начислили +${r.earn.toLocaleString('ru-RU')}</small></span><span style="font-variant-numeric:tabular-nums">${balance().toLocaleString('ru-RU')}</span></div>
+    <div class="row"><span>Чек<small>Пришлём в приложение и на телефон</small></span></div>
+  </div>
+  ${r.ctx === 'visit' ? `<p style="font-size:17px;margin:28px 0 8px">Как вам стрижка?</p>
+  <div style="display:flex;gap:4px">${[1, 2, 3, 4, 5].map((n) => `<button data-act="rate" data-v="${n}" aria-label="${n} из 5" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center"><svg width="30" height="30" viewBox="0 0 24 24" fill="${n <= (r.rating || 0) ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9Z"/></svg></button>`).join('')}</div>
+  ${r.rating ? `<p class="cap" style="margin:10px 0 0">${r.rating >= 4 ? 'Спасибо! Передадим мастеру.' : 'Жаль. Администратор напишет вам в чат, чтобы всё исправить.'}</p>` : ''}` : ''}
+  <div style="margin-top:auto;padding-top:24px;display:flex;flex-direction:column;gap:4px">
+    ${r.ctx === 'visit' ? '<button class="btn" data-act="rebook">Записаться снова</button><button class="btn ghost" data-go="home">На главную</button>' : '<button class="btn" data-go="home">На главную</button>'}
+  </div></div>`;
+};
+
+const payNow = () => {
+  if (PAY.busy) return;
+  PAY.busy = true; render();
+  setTimeout(() => {
+    if (ERR.pay) { PAY.busy = false; go('payfail'); return; }
+    const c = payCalc();
+    BAL[returning] = balance() - c.pts + c.earn;
+    if (PAY.ctx === 'visit') { setNow('none'); }
+    else { PAY.items.forEach((i) => { delete cart[i.key]; delete META[i.key]; }); }
+    if (PAY.ctx === 'chair') chairMode = false;
+    PAY.res = { ctx: PAY.ctx, total: c.total, pts: c.pts, earn: c.earn, tip: c.tip, no: orderNo++, items: PAY.items.map((i) => i.name + (i.qty > 1 ? ' × ' + i.qty : '')).join(', ') };
+    PAY.busy = false; PAY.ctx = null;
+    go('paid');
+  }, 1300);
+};
+
+// ——— профиль мастера ———
+const MINFO = {
+  artem: { since: 'В 5:am с открытия', tags: ['Классика', 'Кроп', 'Борода'], about: 'Классические мужские стрижки и аккуратные бороды. Любит чистые линии и короткие формы.' },
+  danya: { since: 'В 5:am второй год', tags: ['Фейд', 'Текстура'], about: 'Фейды и текстурные стрижки. Подскажет форму, если пришли без фото.' },
+  ilya: { since: 'В 5:am первый год', tags: ['Удлинённые', 'Укладка'], about: 'Удлинённые стрижки и укладка. Объяснит, как укладываться дома.' },
+  mark: { since: 'В 5:am с открытия', tags: ['Борода', 'Машинка', 'Детские'], about: 'Бороды любой формы и стрижки под машинку. Спокойно стрижёт детей.' }
+};
+let masterView = 'artem';
+const nearestFor = (mid) => {
+  const save = BK.master; BK.master = mid; const out = [];
+  for (let d = 0; d < 4 && out.length < 4; d++) for (let i = 0; i < SLOTS.length && out.length < 4; i++) if (!busy(d, i) && !slotPast(d, i)) out.push([d, i]);
+  BK.master = save; return out;
+};
+V.master = () => {
+  const b = BARBERS.find((x) => x.id === masterView); const info = MINFO[b.id];
+  const D = days();
+  return `<div class="scr" style="padding:0 0 150px">
+  <div class="pd-stage" style="height:360px;align-items:flex-end;background:radial-gradient(120% 80% at 50% 25%,var(--st1),var(--st2) 72%)">
+    <span style="color:var(--e);opacity:.9">${AVA_ICON(260)}</span>
+    <span style="position:absolute;right:20px;bottom:14px;font-size:11px;color:var(--d)">здесь будет портрет мастера</span>
+    <button class="back pd-back" data-go="barber" aria-label="Назад">${icon.back}</button></div>
+  <div style="padding:24px 28px 0">
+    <span class="pc-idx">${b.level} · ${info.since}</span>
+    <h1 class="T" style="margin-top:6px;font-size:30px">${b.name}</h1>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:14px">${info.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>
+    <p style="margin:16px 0 0;font-size:15px;line-height:1.5">${info.about}</p>
+    <p class="cap" style="margin:28px 0 12px">Ближайшие окна</p>
+    <div class="tgrid" style="margin-top:0">${nearestFor(b.id).map(([d, i]) => `<button class="tt" data-act="mslot" data-d="${d}" data-v="${i}" style="height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15"><span>${SLOTS[i]}</span><small style="font-size:11px;color:var(--m)">${d === 0 ? 'сегодня' : d === 1 ? 'завтра' : WD[D[d].getDay()] + ' ' + D[d].getDate()}</small></button>`).join('')}</div>
+    <p class="cap" style="margin:28px 0 12px">Работы</p>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">${[0, 1, 2, 3, 4, 5].map(() => '<span style="aspect-ratio:3/4;border-radius:14px;background:var(--g);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--d)">фото</span>').join('')}</div>
+    <div class="row" style="margin-top:28px"><span>Отзывы и рейтинг<small>Подтянем из YClients после интеграции</small></span></div>
+    <div class="row"><span>Цены<small>${b.senior ? 'Старший мастер — стрижка от 3 500 ₽' : 'Мастер — стрижка от 3 100 ₽'}</small></span></div>
+  </div></div>
+  <div class="bkbar" style="padding-bottom:calc(30px + env(safe-area-inset-bottom))"><button class="btn" data-act="bookmaster">Записаться к мастеру ${b.name}</button></div>`;
+};
+
+// ——— политика ———
+let policyBack = 'me';
+V.policy = () => `<div class="scr">${back(policyBack)}
+  <h1 class="T" style="margin-top:20px">Политика конфиденциальности</h1>
+  <p class="warn" style="margin-top:16px"><b>Черновик для юриста</b><span>Текст-шаблон. Реквизиты в квадратных скобках заполнит клиент, финальную редакцию согласует юрист.</span></p>
+  <div class="legal">
+    <h3>1. Кто обрабатывает данные</h3><p>Оператор — [ООО/ИП «…»], ИНН [ ], адрес [ ], барбершоп и кофейня 5:am, 3-я Тверская-Ямская ул., 7, Москва. Обработка ведётся по Федеральному закону № 152-ФЗ «О персональных данных».</p>
+    <h3>2. Какие данные мы собираем</h3><p>Номер телефона, имя, дата рождения (по желанию), история записей, заказов и оплат, баллы программы лояльности, переписка в чате с администратором, технические данные устройства для уведомлений.</p>
+    <h3>3. Зачем</h3><p>Чтобы вы могли войти в приложение, записываться к мастеру, заказывать кофе и товары, получать и тратить баллы, напоминания о записи и ответы администратора. Рекламные рассылки — только с вашего отдельного согласия.</p>
+    <h3>4. Кому передаём</h3><p>Сервису онлайн-записи [YClients], платёжному провайдеру [ ] для оплаты и чеков, сервису уведомлений. Только в объёме, нужном для работы функции.</p>
+    <h3>5. Где и сколько храним</h3><p>На серверах в России. Пока у вас есть аккаунт и [ ] после его удаления, если иной срок не требует закон — например, для бухгалтерских документов.</p>
+    <h3>6. Ваши права</h3><p>Узнать, какие данные у нас есть, исправить их, отозвать согласие и удалить аккаунт — в профиле приложения или письмом на [почта]. Ответим в сроки, установленные законом.</p>
+    <h3>7. Контакты</h3><p>[почта], [телефон]. Дата редакции: [ ].</p>
+  </div></div>`;
+
+// ——— удаление аккаунта ———
+let delOk = false;
+V.delacc = () => `<div class="scr flat">${back('me')}
+  <h1 class="T" style="margin-top:20px">Удалить аккаунт?</h1>
+  <p class="cap" style="margin:10px 0 0;font-size:15px">Это нельзя отменить. Вот что произойдёт:</p>
+  <div style="margin-top:20px">
+    <div class="row"><span>Баллы сгорят<small>Сейчас на карте ${balance().toLocaleString('ru-RU')} — это ${rubF(balance())} скидки</small></span></div>
+    ${now === 'appt' ? `<div class="row"><span>Запись отменится<small>${appt.what} · ${appt.day.toLowerCase()}, ${appt.time}</small></span></div>` : ''}
+    <div class="row"><span>История и статус удалятся<small>Визиты, заказы, частые заказы, статус «Ранний»</small></span></div>
+    <div class="row"><span>Персональные данные удалим<small>В течение 30 дней. Чеки об оплате остаются у банка и в налоговой — так требует закон</small></span></div>
+  </div>
+  <button class="chk${delOk ? ' on' : ''}" data-act="delok" role="checkbox" aria-checked="${delOk}" style="margin-top:24px"><span class="box">${delOk ? icon.check : ''}</span><span>Понимаю, что баллы и историю не вернуть</span></button>
+  <div style="margin-top:auto;padding-top:24px;display:flex;flex-direction:column;gap:4px">
+    <button class="btn${delOk ? ' danger' : ' off'}" data-act="delgo">Удалить аккаунт</button>
+    <button class="btn ghost" data-go="me">Оставить</button></div></div>`;
+V.deleted = () => `<div class="scr flat" style="padding-top:calc(120px + env(safe-area-inset-top))">
+  <h1 class="T">Аккаунт удалён</h1>
+  <p class="cap" style="margin:12px 0 0;font-size:15px">Мы вышли из приложения на этом телефоне и удалим ваши данные в течение 30 дней. Будем рады видеть вас в 5:am — без приложения тоже.</p>
+  <div style="margin-top:auto"><button class="btn" data-act="restart">На старт</button></div></div>`;
+
+// ——— оплата не прошла ———
+V.payfail = () => `<div class="scr flat" style="padding-top:calc(96px + env(safe-area-inset-top))">
+  <span style="width:56px;height:56px;border-radius:28px;border:1.5px solid var(--err);color:var(--err);display:flex;align-items:center;justify-content:center;font:700 26px 'IBM Plex Sans'">!</span>
+  <h1 class="T" style="margin-top:28px">Оплата не прошла</h1>
+  <p style="font-size:16px;margin:12px 0 0">Банк отклонил платёж. Деньги не списаны, заказ сохранён.</p>
+  <p class="cap" style="margin:8px 0 0">Так бывает, если на карте не хватает средств или банк попросил подтверждение, а окно закрылось.</p>
+  <div style="margin-top:auto;display:flex;flex-direction:column;gap:4px">
+    <button class="btn" data-act="payretry">Попробовать ещё раз</button>
+    <button class="btn ghost" data-act="payother">Другой способ оплаты</button></div></div>`;
+
+const offlineBlocked = ['paynow', 'book', 'checkout', 'dadd', 'gadd', 'quickmsg', 'mslot', 'delgo', 'payvisit'];
+
+// ——— мои записи, перенос ———
+let resched = null;   // старая запись при переносе
+let wasResched = false;
+const PAST = [
+  { date: '7 ноября', what: 'Стрижка + борода', who: 'Артём', price: 5400, svc: 's6', master: 'artem' },
+  { date: '10 октября', what: 'Стрижка', who: 'Артём', price: 3500, svc: 's1', master: 'artem' },
+  { date: '12 сентября', what: 'Стрижка бороды', who: 'Даня', price: 1700, svc: 's5', master: 'danya' }
+];
+V.visits = () => `<div class="scr">${back(visitsBack)}
+  <h1 class="T" style="margin-top:20px">Мои записи</h1>
+  <p class="cap" style="margin:20px 0 10px">Предстоящие</p>
+  ${now === 'appt' ? `<div style="border-radius:22px;background:var(--g);padding:18px 20px">
+    <span class="cap" style="display:block">${appt.day}</span>
+    <span style="display:block;font:800 36px/1.1 'Roboto Flex',sans-serif;font-stretch:151%;margin-top:4px">${appt.time}</span>
+    <span style="display:block;font-size:16px;margin-top:4px">${appt.what} — ${appt.who}</span>
+    ${appt.price ? `<span class="cap" style="display:block;margin-top:2px">${appt.price}</span>` : ''}
+    <span style="display:flex;gap:24px;margin-top:10px"><button class="link" data-act="resched">Перенести</button><button class="link" data-act="cancelv">Отменить</button></span></div>`
+    : `<div class="row" style="border-bottom:1px solid var(--l)"><span>Записей нет<small>Ближайшее свободное время — в разделе «Барбершоп»</small></span><button class="cap" data-go="barber" style="color:var(--e)">Записаться →</button></div>`}
+  ${returning ? `<p class="cap" style="margin:32px 0 4px">Прошлые визиты</p>
+  ${PAST.map((p, i) => `<div class="row" style="padding:16px 0"><span>${p.what}<small>${p.date} · ${p.who} · ${rubF(p.price)}</small></span><button class="pill" data-act="again" data-v="${i}" style="height:36px;font-size:13px">Повторить</button></div>`).join('')}` : '<p class="cap" style="margin:32px 0 0">Здесь появятся прошлые визиты — их можно будет повторить в одно касание.</p>'}
+  </div>`;
+let visitsBack = 'me';
+
+// ——— адрес и контакты ———
+const PLACE = { phone: '+7 (915) 079-54-64', hours: [['Ежедневно', '9:00–22:00']] };
+const mapArt = `<svg viewBox="0 0 390 300" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect width="390" height="300" fill="var(--g)"/>
+  <g stroke="var(--l)" stroke-width="14" fill="none" stroke-linecap="round"><path d="M-10 210 L400 150"/><path d="M120 -10 L170 310"/><path d="M-10 70 L400 40"/><path d="M290 -10 L250 310"/></g>
+  <g stroke="var(--s)" stroke-width="5" fill="none" stroke-linecap="round"><path d="M-10 120 L120 100 M175 92 L400 70"/><path d="M60 -10 L80 310"/><path d="M200 160 L400 260"/><path d="M-10 270 L140 240"/></g>
+  <g fill="var(--k)" opacity=".55"><rect x="190" y="180" width="46" height="34" rx="4"/><rect x="90" y="140" width="40" height="44" rx="4"/><rect x="300" y="90" width="60" height="40" rx="4"/><rect x="20" y="20" width="70" height="36" rx="4"/></g>
+  <text x="318" y="250" font-family="IBM Plex Sans" font-size="11" fill="var(--m)" transform="rotate(-12 318 250)">3-я Тверская-Ямская</text>
+  <g transform="translate(176 118)"><circle r="34" fill="var(--e)" opacity=".12"/><circle r="20" fill="var(--b)" stroke="#D8C9B2" stroke-width="2"/><text y="4.5" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" font-weight="700" fill="#D8C9B2">5:am</text></g>
+</svg>`;
+let placeBack = 'home';
+V.place = () => {
+  const open = openNow();
+  return `<div class="scr" style="padding:0 0 120px">
+  <div class="pd-stage" style="height:300px;background:none">${mapArt}<button class="back pd-back" data-go="${placeBack}" aria-label="Назад">${icon.back}</button>
+    <span style="position:absolute;right:16px;bottom:12px;font-size:11px;color:var(--d)">схема · в приложении — карта</span></div>
+  <div style="padding:24px 28px 0">
+    <h1 class="T">3-я Тверская-Ямская, 7</h1>
+    <p class="cap" style="margin:4px 0 0">Москва · <a href="${'https://yandex.ru/maps/213/moscow/house/3_ya_tverskaya_yamskaya_ulitsa_7/Z04Ycw5mTU0OQFtvfXt2cHhjZw==/'}" target="_blank" rel="noopener" style="color:var(--e);text-decoration:underline">открыть в Яндекс Картах</a></p>
+    <p class="cap" style="margin:8px 0 0;display:flex;align-items:center;gap:6px"><span style="width:6px;height:6px;border-radius:3px;background:${open ? 'var(--e)' : 'var(--d)'}"></span>${open ? 'Открыто · до 22:00' : 'Закрыто · откроемся в 9:00'}</p>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px">
+      <a class="btn" href="https://yandex.ru/maps/213/moscow/house/3_ya_tverskaya_yamskaya_ulitsa_7/Z04Ycw5mTU0OQFtvfXt2cHhjZw==/" target="_blank" rel="noopener" style="height:52px;font-size:15px">Маршрут</a>
+      <a class="btn soft" href="tel:+79150795464" data-act="phonecall" style="height:52px;font-size:15px;color:var(--e)">Позвонить</a>
+    </div>
+    <p class="cap" style="margin:28px 0 4px">Часы работы</p>
+    ${PLACE.hours.map(([d, h]) => `<div class="row" style="padding:14px 0"><span>${d}</span><span style="font-variant-numeric:tabular-nums">${h}</span></div>`).join('')}
+    <p class="cap" style="margin:28px 0 4px">Контакты</p>
+    <a class="row" href="tel:+79150795464" data-act="phonecall" style="padding:14px 0"><span>Телефон<small style="font-size:16px;color:var(--e);font-variant-numeric:tabular-nums">${PLACE.phone}</small></span><span class="cap">→</span></a>
+    <button class="row" data-go="chat" style="padding:14px 0"><span>Написать администратору<small>Ответим в чате приложения</small></span><span class="cap">→</span></button>
+    <p class="cap" style="margin:28px 0 4px">Как найти</p>
+    <p style="margin:8px 0 0;font-size:15px;line-height:1.5">[Описание входа: с какой стороны дома, вывеска, ориентиры. Барбершоп и кофейня — в одном зале.]</p>
+  </div></div>`;
+};
+
+// ——— уведомления ———
+const NSET = { visits: true, points: true, chat: true, coffee: true, promo: false };
+const notifList = () => {
+  const L = [];
+  if (now === 'appt') L.push(['Запись', 'через 2 часа', `${appt.what} — ${appt.who}, ${appt.time}. Ждём вас`, 'visits', true]);
+  if (now === 'done') L.push(['Оплата', 'сейчас', `Визит завершён — оплатить ${appt.price || ''} и оставить чаевые`, 'payvisit', true]);
+  if (unread) L.push(['Чат', '10 мин назад', 'Администратор: «Здравствуйте! Если есть вопрос — пишите»', 'chat', true]);
+  L.push(['Баллы', 'вчера', `На карте ${balance().toLocaleString('ru-RU')} баллов — можно оплатить до 30% чека`, 'loyalty', false]);
+  if (returning) L.push(['Пора подстричься', '2 дня назад', '4 недели с визита к Артёму — повторить запись?', 'again0', false]);
+  L.push(['5:am', '1 декабря', 'Новые футболки с терновым венцом — в «Штуках»', 'goods', false]);
+  return L;
+};
+V.notifs = () => `<div class="scr">${back('home')}
+  <h1 class="T" style="margin-top:20px">Уведомления</h1>
+  <div style="margin-top:20px">${notifList().map(([k, t, txt, to, fresh]) => `<button class="row notif" data-act="nopen" data-v="${to}" style="flex-direction:column;align-items:stretch;gap:5px;padding:16px 0">
+    <span style="display:flex;justify-content:space-between;font-size:12px;color:var(--m)"><span style="display:flex;align-items:center;gap:6px">${fresh ? '<span style="width:6px;height:6px;border-radius:3px;background:var(--e)"></span>' : ''}${k}</span><span>${t}</span></span>
+    <span style="font-size:15px;line-height:1.4;${fresh ? '' : 'color:var(--m)'}">${txt}</span></button>`).join('')}</div>
+  <p class="cap" style="margin:36px 0 4px">Что присылать</p>
+  ${[['visits', 'Записи', 'Напоминание за 2 часа, переносы'], ['coffee', 'Кофе к креслу', 'Когда несут кофе'], ['chat', 'Чат', 'Ответы администратора'], ['points', 'Баллы', 'Начисления и сгорание'], ['promo', 'Новости и акции', 'Дропы мерча, события — не чаще раза в неделю']].map(([k, l, d]) => `<button class="row" data-act="nset" data-v="${k}" role="switch" aria-checked="${NSET[k]}"><span>${l}<small>${d}</small></span><span class="sw${NSET[k] ? ' on' : ''}"></span></button>`).join('')}
+  <p class="cap" style="margin:16px 0 0;font-size:12px">Если уведомления выключены в настройках телефона, приложение подскажет, как их включить.</p>
+  </div>`;
+
+const sendMsg = (t) => {
+  t = t.trim(); if (!t) return;
+  if (ERR.net) { toastMsg('Нет соединения — сообщение не отправлено'); return; }
+  chatMsgs.push({ me: true, t, at: 'сейчас' }); render();
+  setTimeout(() => { chatMsgs.push({ me: false, t: 'Приняли! Администратор ответит в ближайшие минуты.', at: 'сейчас' }); if (route === 'chat') render(); }, 1400);
+};
+const setNow = (v) => { now = v; const r = document.querySelector(`input[name=now][value=${v}]`); if (r) r.checked = true; };
+
+const go = (r) => { if (!V[r]) r = 'splash'; if (location.hash.slice(1) !== r) location.hash = r; else render(); };
+const render = () => {
+  route = V[location.hash.slice(1)] ? location.hash.slice(1) : 'splash';
+  clearInterval(timer);
+  $('#app').innerHTML = V[route]();
+  document.querySelectorAll('#toc button').forEach((b) => b.classList.toggle('on', b.dataset.go === route));
+  after[route]?.();
+};
+addEventListener('hashchange', render);
+const after = {
+  splash: () => { clearTimeout(after.st); after.st = setTimeout(() => { if (route === 'splash') go('welcome'); }, 3600); },
+  phone: () => {
+    const inp = $('#pin');
+    const upd = () => {
+      let d = inp.value.replace(/\D/g, ''); if (d.length > 10 && (d[0] === '7' || d[0] === '8')) d = d.slice(1);
+      S.phone = d.slice(0, 10); inp.value = fmtPhone(S.phone);
+      const bad = S.phone.length > 0 && S.phone[0] !== '9';
+      $('#perr').style.visibility = bad ? 'visible' : 'hidden';
+      $('#pline').style.borderColor = bad ? 'var(--err)' : (S.phone.length === 10 ? 'var(--e)' : 'var(--s)');
+      $('#pbtn').classList.toggle('off', !phoneOk());
+    };
+    inp.addEventListener('input', upd); upd();
+    if (matchMedia('(min-width:900px)').matches) inp.focus();
+  },
+  code: () => {
+    const inp = $('#cin'); S.code = ''; tries = 3; if (!after.keep) { left = 42; S.codeMsg = ''; } after.keep = false;
+    const foot = () => {
+      const f = $('#cfoot'); if (!f) return;
+      if (S.code.length === 4 && S.code !== '0000') { f.innerHTML = '<button class="btn" data-act="verified">Продолжить</button>'; return; }
+      f.innerHTML = left > 0 ? `<p class="cap" style="text-align:center;color:var(--d);margin:0;font-variant-numeric:tabular-nums">Отправить ещё раз через 0:${String(left).padStart(2, '0')}</p>`
+        : '<button class="btn ghost" data-act="resend" style="color:var(--e)">Отправить код ещё раз</button><button class="btn ghost" data-act="call">Позвонить — код будет в номере</button>';
+    };
+    const cells = () => {
+      if (!$('#cells')) return;
+      const cs = document.querySelectorAll('.cell');
+      cs.forEach((c, i) => { c.textContent = S.code[i] || ''; c.classList.toggle('act', i === S.code.length && S.code.length < 4); });
+      $('#cells').classList.toggle('ok', S.code.length === 4);
+      if (S.code.length === 4 && S.code !== '0000') { $('#cst').textContent = 'Номер подтверждён'; $('#cst').style.color = 'var(--e)'; }
+      foot();
+    };
+    inp.addEventListener('input', () => { S.code = inp.value.replace(/\D/g, '').slice(0, 4); inp.value = S.code; cells();
+      if (S.code === '0000') { tries--; $('#cells').classList.add('bad'); $('#cst').textContent = tries > 0 ? `Неверный код. Осталось попыток: ${tries}` : 'Попытки закончились — запросите новый код'; $('#cst').style.color = 'var(--err)'; setTimeout(() => { if (route !== 'code') return; S.code = ''; inp.value = ''; $('#cells')?.classList.remove('bad'); cells(); }, 900); return; }
+      if (S.code.length === 4) setTimeout(() => route === 'code' && act('verified'), 600); });
+    cells(); inp.focus();
+    timer = setInterval(() => { if (left > 0) { left--; if (S.code.length < 4) foot(); } }, 1000);
+  },
+  profile: () => {
+    const n = $('#nin'), b = $('#bin');
+    n.addEventListener('input', () => { S.name = n.value; $('#nbtn').classList.toggle('off', !S.name.trim()); });
+    b.addEventListener('input', () => { const d = b.value.replace(/\D/g, '').slice(0, 4); S.bday = d.length > 2 ? d.slice(0, 2) + '.' + d.slice(2) : d; b.value = S.bday; });
+    n.focus();
+  },
+  chat: () => {
+    unread = false;
+    const box = $('#msgs'); box.scrollTop = box.scrollHeight;
+    $('#chatf').addEventListener('submit', (ev) => { ev.preventDefault(); sendMsg($('#chin').value); });
+  }
+};
+
+const toastMsg = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(act.tt); act.tt = setTimeout(() => t.classList.remove('show'), 2600); };
+const act = (a, el) => {
+  if (ERR.net && offlineBlocked.includes(a)) { toastMsg('Нет соединения. Проверьте интернет и попробуйте ещё раз'); return; }
+  switch (a) {
+    case 'consent': S.consent = !S.consent; el.classList.toggle('on', S.consent); el.setAttribute('aria-checked', S.consent); el.querySelector('.box').innerHTML = S.consent ? icon.check : ''; $('#pbtn').classList.toggle('off', !phoneOk()); return;
+    case 'verified': if (returning && !S.name) S.name = 'Алексей'; return go(returning ? 'home' : 'profile');
+    case 'resend': case 'call': left = 59; after.keep = true; S.codeMsg = a === 'call' ? 'Сейчас позвоним — введите последние 4 цифры номера' : 'Отправили новый код'; render(); return;
+    case 'finish': return go('home');
+    case 'skin': skin = el.dataset.v; applySkin(); render(); return;
+    case 'where': placeBack = route; return go('place');
+    case 'soon': case 'card':
+      toastMsg(a === 'soon' ? `Экран «${el.dataset.v}» сделаем следующим` : a === 'card' ? 'Карта лояльности — следующим шагом' : '3-я Тверская-Ямская, 7 · ежедневно 9:00–22:00'); return;
+    case 'restart': S = fresh(); setNow('none'); unread = true; return go('splash');
+    case 'bmaster': BK.master = el.dataset.v; BK.slot = null; break;
+    case 'bsvc': BK.svc = el.dataset.v; break;
+    case 'bday': BK.day = +el.dataset.v; BK.slot = null; break;
+    case 'bslot': BK.slot = +el.dataset.v; break;
+    case 'book': {
+      if (ERR.slot && !BK.retried) { TAKEN.add(BK.master + '|' + BK.day + '|' + BK.slot); BK.conflict = { slot: BK.slot }; BK.slot = null; BK.retried = true; break; }
+      BK.retried = false;
+      const D = days(), d = D[BK.day];
+      appt = { day: (BK.day === 0 ? 'Сегодня, ' : BK.day === 1 ? 'Завтра, ' : WDF[d.getDay()] + ', ') + d.getDate() + ' ' + MON[d.getMonth()], time: SLOTS[BK.slot], what: SVC[BK.svc].name, who: masterFor().name, price: rubF(priceOf()), priceN: priceOf() };
+      wasResched = !!resched; resched = null;
+      setNow('appt'); BK.slot = null; return go('booked');
+    }
+    case 'cancelbk': setNow('none'); go('barber'); setTimeout(() => toastMsg('Запись отменена'), 300); return;
+    case 'inc': if (ERR.kassa && el.dataset.v[0] === 'd') { toastMsg('Онлайн-заказ временно недоступен'); return; } addLine(el.dataset.v); break;
+    case 'dec': decLine(el.dataset.v); break;
+    case 'open': { const id = el.dataset.v; if (id[0] === 'd') { DR.id = id; DR.pick = []; DR.note = ''; return go('drink'); } GD.id = id; GD.size = null; GD.qty = 1; GD.tried = false; return go('product'); }
+    case 'dopt': DR.pick[+el.dataset.g] = +el.dataset.v; DR.note = $('#dnote')?.value || DR.note; break;
+    case 'dadd': {
+      const d = itemOf(DR.id), gr = drinkGroups(d);
+      const opts = gr.map(([, o], i) => DR.pick[i] ? o[DR.pick[i]][0] : null).filter(Boolean);
+      const extra = gr.reduce((x, [, o], i) => x + o[DR.pick[i] || 0][1], 0);
+      const note = ($('#dnote')?.value || '').trim();
+      addLine(d.id, note ? [...opts, '«' + note + '»'] : opts, extra);
+      go('coffee'); setTimeout(() => toastMsg(`${d.name} — в заказе`), 300); return;
+    }
+    case 'gsize': GD.size = el.dataset.v; break;
+    case 'gqty': GD.qty = Math.max(1, Math.min(9, GD.qty + +el.dataset.v)); break;
+    case 'gadd': {
+      const g = itemOf(GD.id), sz = GOOD_INFO[g.id]?.sizes;
+      if (sz && sz.length > 1 && !GD.size) { GD.tried = true; break; }
+      addLine(g.id, sz && sz.length > 1 ? [(GOOD_INFO[g.id].label ? '' : 'размер ') + GD.size] : [], 0, GD.qty);
+      go('goods'); setTimeout(() => toastMsg(`${g.name}${GD.size ? ', ' + GD.size : ''} — в корзине`), 300); return;
+    }
+    case 'mopen': masterView = el.dataset.v; return go('master');
+    case 'mslot': BK.master = masterView; BK.day = +el.dataset.d; BK.slot = +el.dataset.v; return go('barber');
+    case 'bookmaster': BK.master = masterView; BK.slot = null; return go('barber');
+    case 'cpick': BK.day = +el.dataset.d; BK.slot = +el.dataset.v; BK.conflict = null; return act('book');
+    case 'cclose': BK.conflict = null; break;
+    case 'policy': policyBack = el.dataset.v; return go('policy');
+    case 'delopen': delOk = false; return go('delacc');
+    case 'delok': delOk = !delOk; break;
+    case 'delgo': if (!delOk) return; delOk = false; S = fresh(); setNow('none'); Object.keys(cart).forEach((k) => delete cart[k]); return go('deleted');
+    case 'payretry': return go('pay');
+    case 'payother': PAY.method = PAY.method === 'sbp' ? 'card' : 'sbp'; return go('pay');
+    case 'ccat': coffeeCat = el.dataset.v; break;
+    case 'gcat': goodsCat = el.dataset.v; break;
+    case 'checkout': return startPay(el.dataset.v === 'Корзина' ? 'goods' : (chairMode && now === 'appt' ? 'chair' : 'coffee'));
+    case 'ptip': PAY.tip = +el.dataset.v; break;
+    case 'ppts': PAY.usePts = !PAY.usePts; break;
+    case 'pmethod': PAY.method = el.dataset.v; break;
+    case 'paynow': return payNow();
+    case 'payvisit': return startPay('visit');
+    case 'rate': if (PAY.res) PAY.res.rating = +el.dataset.v; break;
+    case 'rebook': BK.slot = null; return go('barber');
+    case 'resched': resched = { ...appt }; BK.master = (BARBERS.find((b) => b.name === appt.who) || BARBERS[0]).id; BK.svc = (Object.values(SVC).find((x) => x.name === appt.what) || SVC.s1).id; BK.slot = null; BK.day = 0; return go('barber');
+    case 'noresched': resched = null; return go(visitsBack === 'notifs' ? 'visits' : 'home');
+    case 'myvisits': visitsBack = route; return go('visits');
+    case 'cancelv': setNow('none'); toastMsg('Запись отменена'); break;
+    case 'again': { const p = PAST[+el.dataset.v]; BK.master = p.master; BK.svc = p.svc; BK.slot = null; resched = null; go('barber'); setTimeout(() => toastMsg('Услуга и мастер как в прошлый раз — выберите время'), 300); return; }
+    case 'nopen': { const v = el.dataset.v; if (v === 'visits') { visitsBack = 'notifs'; return go('visits'); } if (v === 'payvisit') return startPay('visit'); if (v === 'again0') return act('again', { dataset: { v: '0' } }); if (v === 'chat') unread = false; return go(v); }
+    case 'nset': NSET[el.dataset.v] = !NSET[el.dataset.v]; break;
+    case 'phonecall': toastMsg('Звоним: +7 (915) 079-54-64'); return;
+    case 'chair': chairMode = true; coffeeCat = 'hot'; return go('coffee');
+    case 'nochair': chairMode = false; break;
+    case 'freq': { const o = FREQ[+el.dataset.v]; if (o.kind === 'cut') { BK.master = 'artem'; BK.svc = o.svc; BK.slot = null; go('barber'); setTimeout(() => toastMsg('Услуга и мастер выбраны — осталось время'), 300); return; } const d = DRINKS.find((x) => o.name.startsWith(x.name)) || DRINKS[3]; cart[d.id] = (cart[d.id] || 0) + 1; return go('coffee'); }
+    case 'quickmsg': return sendMsg(el.dataset.v);
+    default: return;
+  }
+  const sc = $('.scr')?.scrollTop || 0; render(); const n = $('.scr'); if (n) n.scrollTop = sc;
+};
+
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-act],[data-go]');
+  if (!t) return;
+  if (t.dataset.act === 'phonecall') { act('phonecall', t); return; }
+  e.preventDefault();
+  if (t.dataset.act) act(t.dataset.act, t); else go(t.dataset.go);
+});
+
+$('#toc').innerHTML = `<h2>Шаги</h2>${STEPS.map(([r, l]) => `<button data-go="${r}">${l}</button>`).join('')}`;
+$('#reset').addEventListener('click', () => { S = fresh(); if (location.hash === '#splash') render(); else location.hash = 'splash'; });
+document.querySelectorAll('input[name=now]').forEach((r) => r.addEventListener('change', () => { if (!r.checked) return; now = r.value; if (now === 'appt' || now === 'done') appt = { day: now === 'done' ? 'Сегодня' : 'Пятница, 5 декабря', time: '10:30', what: 'Стрижка + борода', who: 'Артём', price: '5 400 ₽', priceN: 5400 }; if (route === 'home') render(); else go('home'); }));
+document.querySelectorAll('input[name=who]').forEach((r) => r.addEventListener('change', () => { returning = r.value === 'old' && r.checked; if (route === 'home') render(); }));
+document.querySelectorAll('input[name=skin]').forEach((r) => r.addEventListener('change', () => { if (r.checked) { skin = r.value; applySkin(); render(); } }));
+applySkin();
+document.querySelectorAll('input[name=err]').forEach((c) => c.addEventListener('change', () => { ERR[c.value] = c.checked; $('#net').hidden = !ERR.net; render(); }));
+const fit = () => { const p = $('#phone'); const k = innerWidth >= 900 ? Math.min(1, (innerHeight - 48) / 844) : 1; p.style.transform = k < 1 ? `scale(${k})` : ''; };
+addEventListener('resize', fit); fit();
+render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+.DS_Store
+*.xcuserstate
+xcuserdata/
+.swiftpm/xcode/
+.build/
+DerivedData/
+
+node_modules/
+server/data/
+.env
+*.p8
+secrets/

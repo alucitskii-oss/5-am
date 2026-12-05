@@ -1,0 +1,10 @@
+{
+  "name": "fiveam-api",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "start": "node src/server.ts",
+    "test": "node --test test/app.test.ts test/notify.test.ts"
+  }
+}
