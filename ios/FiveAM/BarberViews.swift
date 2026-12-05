@@ -222,6 +222,7 @@ struct BarberView: View {
                         .overlay(Capsule().stroke(on ? Color.clear : p.stroke, lineWidth: 1))
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("slot")
             }
         }
         .opacity(model.timesLoading ? 0.4 : 1)
@@ -250,6 +251,7 @@ struct BarberView: View {
             }
             .buttonStyle(PrimaryButton(enabled: !model.bookingBusy))
             .disabled(model.bookingBusy)
+            .accessibilityIdentifier("book")
         }
         .padding(.horizontal, 24)
         .padding(.top, 14)

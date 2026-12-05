@@ -1,9 +1,14 @@
 import SwiftUI
+import UIKit
 
 @main
 struct FiveAMApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var model = AppModel()
+
+    init() {
+        if AppConfig.isUITest { UIView.setAnimationsEnabled(false) }
+    }
 
     var body: some Scene {
         WindowGroup {

@@ -65,6 +65,10 @@ struct SplashView: View {
     }
 
     private func play() async {
+        if AppConfig.isUITest {
+            model.stage = .onboarding
+            return
+        }
         if UIAccessibility.isReduceMotionEnabled {
             showFive = true; showDot1 = true; showDot2 = true; showAm = true
             ringDrawn = 1; showThorns = true; showTag = true
@@ -216,6 +220,7 @@ struct PhoneView: View {
                 .focused($focused)
                 .monospacedDigit()
                 .accessibilityLabel("Номер телефона")
+                .accessibilityIdentifier("phone")
             }
             .font(.system(size: 30))
             .padding(.bottom, 12)
@@ -249,6 +254,7 @@ struct PhoneView: View {
                 }
             }
             .buttonStyle(.plain)
+            .accessibilityIdentifier("consent")
             .accessibilityAddTraits(.isToggle)
             .accessibilityValue(consent ? "отмечено" : "не отмечено")
 
@@ -327,6 +333,7 @@ struct CodeView: View {
                     .foregroundStyle(.clear)
                     .tint(.clear)
                     .accessibilityLabel("Код из СМС, 4 цифры")
+                    .accessibilityIdentifier("code")
                     .onChange(of: code) { _, new in
                         let d = String(new.filter(\.isNumber).prefix(4))
                         if d != new { code = d; return }
@@ -441,6 +448,7 @@ struct NameView: View {
                 TextField("Алексей", text: $model.name)
                     .textContentType(.givenName)
                     .focused($nameFocused)
+                    .accessibilityIdentifier("name")
             }
             .padding(.top, 44)
 

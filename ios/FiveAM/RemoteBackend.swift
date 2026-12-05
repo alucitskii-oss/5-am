@@ -7,6 +7,9 @@ enum AppConfig {
     /// Адрес нашего сервера (папка server/). nil — приложение работает на демо-данных.
     /// Пример: URL(string: "https://api.5am.ru")
     static let apiBaseURL: URL? = nil
+
+    /// Запуск из UI-тестов (аргумент -uitest): без анимаций и без заставки.
+    static let isUITest = ProcessInfo.processInfo.arguments.contains("-uitest")
 }
 
 // MARK: - Запись и вход через наш сервер → YCLIENTS
