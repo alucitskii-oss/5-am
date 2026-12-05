@@ -1,18 +1,26 @@
 # 5:am — клиентское приложение (SwiftUI)
 
-Все экраны HTML-прототипа, на демо-данных. iOS 17+, только iPhone.
+Все экраны HTML-прототипа. iOS 17+, только iPhone. Обычный Xcode-проект, который собирается из `project.yml` утилитой XcodeGen.
 
 ## Как запустить
 
-**Mac:** установите Xcode 15 или новее, откройте папку `FiveAM.swiftpm` двойным щелчком, выберите симулятор iPhone и нажмите ▶︎.
+1. Один раз установить XcodeGen: `brew install xcodegen`.
+2. Собрать проект: `cd ios && xcodegen generate`. Появится `FiveAM.xcodeproj`. В git он не хранится, после каждого `git pull` команду лучше повторить.
+3. Открыть `FiveAM.xcodeproj` в Xcode, выбрать схему FiveAM и симулятор iPhone, нажать ▶︎.
 
-**iPad:** откройте `FiveAM.swiftpm` в приложении Swift Playgrounds и нажмите «Запустить».
+**Тесты:** ⌘U в Xcode, или из терминала:
+```bash
+xcodebuild test -project FiveAM.xcodeproj -scheme FiveAM -destination 'platform=iOS Simulator,name=iPhone 16'
+```
+Название симулятора замените на тот, что установлен у вас. На GitHub тесты запускаются сами для каждого pull request, который меняет `ios/`.
 
-**На свой iPhone без платного аккаунта:** в Xcode → Settings → Accounts войдите со своим Apple ID. В настройках проекта выберите команду «Personal Team», подключите телефон кабелем и запустите. Ограничения бесплатного Apple ID:
+**На свой iPhone без платного аккаунта:** в Xcode → Settings → Accounts войти со своим Apple ID и в настройках цели FiveAM выбрать команду Personal Team. Ограничения:
 - приложение работает 7 дней, потом его нужно установить заново;
-- TestFlight, пуш-уведомления и публикация в App Store недоступны.
+- TestFlight, пуши и публикация недоступны.
 
-Для всего этого нужен Apple Developer Program.
+**С платным Apple Developer:**
+- указать Team ID в `DEVELOPMENT_TEAM` в `project.yml`;
+- для пушей раскомментировать там же `CODE_SIGN_ENTITLEMENTS` и включить Push Notifications для bundle ID `com.fiveam.client` в кабинете разработчика.
 
 ## Что посмотреть
 
@@ -36,6 +44,8 @@
 | `Services.swift` | Протоколы данных и демо-реализация (`MockBackend`) |
 | `RemoteBackend.swift` | Вход, запись и уведомления через наш сервер → YCLIENTS, адрес сервера (`AppConfig`) |
 | `Push.swift` | Разрешение на пуши, токен устройства, переход по нажатию |
+| `../FiveAMTests` | Тесты логики: деньги, баллы, чаевые, даты, запись на демо-данных |
+| `../FiveAMUITests` | UI-тесты: вход, запись, неверный код (запуск с аргументом `-uitest`) |
 | `AppModel.swift` | Состояние приложения: вход, запись, корзина, оплата, чат |
 | `Components.swift` | Кнопки, строки, логотип, терновый круг, аватар |
 | `App.swift` | Точка входа, вкладки, навигация |
@@ -52,7 +62,7 @@
 
 Уведомления: лента и настройки «Что присылать» приходят с сервера, а нажатие на пуш открывает нужный экран (`Push.swift`). Разрешение на пуши приложение спрашивает после первой записи. Чтобы пуши реально приходили, нужны:
 - платный Apple Developer;
-- обычный Xcode-проект с включённой возможностью Push Notifications (в App Playground её не включить);
+- включённые Push Notifications в `project.yml` (см. выше);
 - ключ APNs на сервере.
 
 Остаются на демо:

@@ -10,3 +10,6 @@ server/data/
 .env
 *.p8
 secrets/
+
+# Xcode-проект собирается из ios/project.yml (XcodeGen)
+*.xcodeproj/
